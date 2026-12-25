@@ -1009,14 +1009,8 @@
     </div>
   </div>
 
-  <script type="module">
+ <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getDatabase,
       ref,
@@ -1038,11 +1032,7 @@
       databaseURL: "https://ordering-855c8-default-rtdb.firebaseio.com"
     };
 
-    const AUTHORIZED_ADMIN_UIDS = ["lPV5Ixu43PeyybhuawQlHl9NUi62"];
-
     const state = {
-      user: null,
-      isAuthorizedAdmin: false,
       activeSection: "overview",
       products: [],
       orders: [],
@@ -1052,20 +1042,12 @@
       editingProductId: null,
       draftVisuals: [],
       soundEnabled: localStorage.getItem("admin_notif_sound") === "true",
-      unsubscribers: [],
-      pendingAuthMessage: ""
+      unsubscribers: []
     };
 
     const els = {
       loginView: document.getElementById("loginView"),
       dashboardView: document.getElementById("dashboardView"),
-      loginForm: document.getElementById("loginForm"),
-      loginEmail: document.getElementById("loginEmail"),
-      loginPassword: document.getElementById("loginPassword"),
-      togglePasswordBtn: document.getElementById("togglePasswordBtn"),
-      eyeIcon: document.getElementById("eyeIcon"),
-      loginSubmitBtn: document.getElementById("loginSubmitBtn"),
-      loginError: document.getElementById("loginError"),
       sidebar: document.getElementById("sidebar"),
       sidebarBackdrop: document.getElementById("sidebarBackdrop"),
       mobileMenuBtn: document.getElementById("mobileMenuBtn"),
@@ -1128,9 +1110,13 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getDatabase(app);
-    els.configWarning.hidden = false;
+
+    if (els.loginView) els.loginView.hidden = true;
+    if (els.dashboardView) els.dashboardView.hidden = false;
+    if (els.configWarning) els.configWarning.hidden = false;
+    if (els.settingsEmail) els.settingsEmail.textContent = "Direct / No-Auth Test Mode";
+    if (els.soundToggleInput) els.soundToggleInput.checked = state.soundEnabled;
 
     function showToast(msg) {
       els.globalToast.textContent = msg;
@@ -1215,113 +1201,12 @@
       } catch {}
     }
 
-    function setEyeIcon(visible) {
-      els.eyeIcon.innerHTML = visible
-        ? `<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>`
-        : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+    function handleLogoutNotice() {
+      showToast("Auth is disabled in this test build.");
     }
 
-    els.togglePasswordBtn.addEventListener("click", () => {
-      const show = els.loginPassword.type === "password";
-      els.loginPassword.type = show ? "text" : "password";
-      els.togglePasswordBtn.setAttribute("aria-pressed", String(show));
-      els.togglePasswordBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
-      setEyeIcon(show);
-    });
-
-    function formatAuthError(err) {
-      const code = err?.code || "";
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-        return "Invalid email or password.";
-      }
-      if (code === "auth/unauthorized-domain") {
-        return "This domain is not authorized in Firebase Authentication settings.";
-      }
-      if (code === "auth/network-request-failed") {
-        return "Network error while signing in. Check your connection.";
-      }
-      return err?.message || "Authentication failed.";
-    }
-
-    function withTimeout(promise, ms = 15000) {
-      return Promise.race([
-        promise,
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("Sign-in timed out. Check your connection and Firebase Authorized domains.")), ms)
-        )
-      ]);
-    }
-
-    els.loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      els.loginError.hidden = true;
-      state.pendingAuthMessage = "";
-      const email = els.loginEmail.value.trim();
-      const password = els.loginPassword.value;
-      if (!email || !password) {
-        els.loginError.textContent = "Please enter both email and password.";
-        els.loginError.hidden = false;
-        return;
-      }
-      els.loginSubmitBtn.disabled = true;
-      els.loginSubmitBtn.textContent = "Signing in...";
-      try {
-        await withTimeout(signInWithEmailAndPassword(auth, email, password), 15000);
-      } catch (err) {
-        console.error("Admin login error:", err);
-        els.loginError.textContent = formatAuthError(err);
-        els.loginError.hidden = false;
-      } finally {
-        els.loginSubmitBtn.disabled = false;
-        els.loginSubmitBtn.textContent = "Sign In";
-      }
-    });
-
-    async function handleLogout() {
-      cleanupListeners();
-      await signOut(auth);
-    }
-
-    document.getElementById("sidebarLogoutBtn").addEventListener("click", handleLogout);
-    document.getElementById("settingsLogoutBtn").addEventListener("click", handleLogout);
-
-    function cleanupListeners() {
-      state.unsubscribers.forEach((fn) => { try { fn(); } catch {} });
-      state.unsubscribers = [];
-      state.ordersInitialized = false;
-      state.knownOrderIds.clear();
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      cleanupListeners();
-      if (!user) {
-        state.user = null;
-        state.isAuthorizedAdmin = false;
-        els.dashboardView.hidden = true;
-        els.loginView.hidden = false;
-        if (state.pendingAuthMessage) {
-          els.loginError.textContent = state.pendingAuthMessage;
-          els.loginError.hidden = false;
-          state.pendingAuthMessage = "";
-        }
-        return;
-      }
-
-      if (!AUTHORIZED_ADMIN_UIDS.includes(user.uid)) {
-        state.pendingAuthMessage = `Signed in as ${user.email || user.uid}, but UID (${user.uid}) is not authorized for admin access.`;
-        await signOut(auth);
-        return;
-      }
-
-      els.loginError.hidden = true;
-      state.user = user;
-      state.isAuthorizedAdmin = true;
-      els.settingsEmail.textContent = user.email || user.uid;
-      els.soundToggleInput.checked = state.soundEnabled;
-      els.loginView.hidden = true;
-      els.dashboardView.hidden = false;
-      startRealtimeListeners();
-    });
+    document.getElementById("sidebarLogoutBtn")?.addEventListener("click", handleLogoutNotice);
+    document.getElementById("settingsLogoutBtn")?.addEventListener("click", handleLogoutNotice);
 
     const SECTION_TITLES = {
       overview: "Dashboard Overview",
@@ -1903,6 +1788,7 @@
     function escapeAttr(str) { return escapeHtml(str); }
 
     renderVisualsManager();
+    startRealtimeListeners();
   </script>
 
 </body>
