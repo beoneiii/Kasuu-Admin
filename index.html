@@ -1009,7 +1009,7 @@
     </div>
   </div>
 
-    <script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
@@ -1052,7 +1052,8 @@
       editingProductId: null,
       draftVisuals: [],
       soundEnabled: localStorage.getItem("admin_notif_sound") === "true",
-      unsubscribers: []
+      unsubscribers: [],
+      pendingAuthMessage: ""
     };
 
     const els = {
@@ -1242,9 +1243,19 @@
       return err?.message || "Authentication failed.";
     }
 
+    function withTimeout(promise, ms = 15000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Sign-in timed out. Check your connection and Firebase Authorized domains.")), ms)
+        )
+      ]);
+    }
+
     els.loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       els.loginError.hidden = true;
+      state.pendingAuthMessage = "";
       const email = els.loginEmail.value.trim();
       const password = els.loginPassword.value;
       if (!email || !password) {
@@ -1255,7 +1266,7 @@
       els.loginSubmitBtn.disabled = true;
       els.loginSubmitBtn.textContent = "Signing in...";
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await withTimeout(signInWithEmailAndPassword(auth, email, password), 15000);
       } catch (err) {
         console.error("Admin login error:", err);
         els.loginError.textContent = formatAuthError(err);
@@ -1288,16 +1299,21 @@
         state.isAuthorizedAdmin = false;
         els.dashboardView.hidden = true;
         els.loginView.hidden = false;
+        if (state.pendingAuthMessage) {
+          els.loginError.textContent = state.pendingAuthMessage;
+          els.loginError.hidden = false;
+          state.pendingAuthMessage = "";
+        }
         return;
       }
 
       if (!AUTHORIZED_ADMIN_UIDS.includes(user.uid)) {
-        els.loginError.textContent = `Account UID (${user.uid}) is not authorized for admin access.`;
-        els.loginError.hidden = false;
+        state.pendingAuthMessage = `Signed in as ${user.email || user.uid}, but UID (${user.uid}) is not authorized for admin access.`;
         await signOut(auth);
         return;
       }
 
+      els.loginError.hidden = true;
       state.user = user;
       state.isAuthorizedAdmin = true;
       els.settingsEmail.textContent = user.email || user.uid;
@@ -1409,6 +1425,7 @@
         createdAt: order.createdAt || Date.now()
       });
     }
+
     function renderOverview() {
       const published = state.products.filter((p) => p.status === "published").length;
       const normal = state.products.filter((p) => p.type === "normal").length;
@@ -1887,5 +1904,6 @@
 
     renderVisualsManager();
   </script>
+
 </body>
 </html>
