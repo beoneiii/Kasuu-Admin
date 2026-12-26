@@ -3,190 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard — Product &amp; Order Management</title>
+  <title>Admin Control Centre — BeOneIII Catalogue</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --surface-hover: #f1f5f9;
-      --text-primary: #0f172a;
+      --bg-page: #ffffff;
+      --bg-surface: #f8fafc;
+      --bg-card: #ffffff;
+      --primary: #00a8e8;
+      --primary-hover: #008fc7;
+      --primary-active: #0077a6;
+      --primary-soft: #e6f6fc;
+      --text-main: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
-      --accent: #00a8e8;
-      --accent-hover: #0090c8;
-      --accent-soft: #e0f5fe;
       --success: #059669;
       --success-bg: #ecfdf5;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --warning: #d97706;
       --warning-bg: #fffbeb;
-      --info: #0284c7;
-      --info-bg: #f0f9ff;
+      --sidebar-width: 264px;
       --radius-sm: 8px;
       --radius-md: 12px;
-      --radius-lg: 18px;
-      --sidebar-width: 260px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --transition: 0.2s ease;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --transition: 0.18s ease;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      font-family: var(--font);
-      color: var(--text-primary);
-      background-color: var(--surface);
-      -webkit-font-smoothing: antialiased;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      background-color: var(--surface);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, textarea, select {
-      font-family: inherit;
-      font-size: 0.95rem;
+      font: inherit;
     }
 
-    button { cursor: pointer; }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    img, video {
+      max-width: 100%;
+      display: block;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .login-shell {
+    /* Auth Gate */
+    .auth-shell {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background-color: var(--surface);
+      background-color: var(--bg-surface);
     }
 
-    .login-card {
+    .auth-card {
       width: 100%;
-      max-width: 430px;
-      background-color: var(--bg);
+      max-width: 440px;
+      background-color: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 32px 28px;
+      padding: 32px;
       box-shadow: var(--shadow-md);
     }
 
-    .brand-row {
+    .auth-brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .brand-mark {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      background-color: var(--accent);
+      background-color: var(--primary);
       color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
 
-    .login-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
+    .auth-title {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .login-subtitle {
-      margin: 6px 0 22px;
+    .auth-subtitle {
+      margin: 0 0 24px;
       font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.5;
     }
 
     .password-wrap {
       position: relative;
-      display: flex;
-      align-items: center;
     }
 
     .password-toggle {
       position: absolute;
       right: 8px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
       border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .password-toggle:hover,
-    .password-toggle[aria-pressed="true"] {
-      background-color: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
-    .app-shell {
-      display: flex;
+    /* App Layout */
+    .admin-shell {
+      display: none;
       min-height: 100vh;
+    }
+
+    .admin-shell.active {
+      display: flex;
     }
 
     .sidebar {
       width: var(--sidebar-width);
-      flex-shrink: 0;
-      background-color: var(--bg);
+      background-color: var(--bg-page);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      position: sticky;
-      top: 0;
-      height: 100vh;
+      position: fixed;
+      inset: 0 auto 0 0;
       z-index: 60;
       transition: transform var(--transition);
     }
 
     .sidebar-header {
-      padding: 18px 20px;
+      padding: 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .sidebar-nav {
-      padding: 14px 12px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      overflow-y: auto;
       flex: 1;
+      overflow-y: auto;
     }
 
     .nav-item {
@@ -196,45 +174,68 @@
       justify-content: space-between;
       gap: 10px;
       padding: 11px 14px;
-      border: none;
       border-radius: var(--radius-sm);
-      background: transparent;
+      border: 1px solid transparent;
+      background-color: transparent;
       color: var(--text-secondary);
+      font-size: 0.93rem;
       font-weight: 600;
-      font-size: 0.92rem;
+      cursor: pointer;
       text-align: left;
       transition: background-color var(--transition), color var(--transition);
     }
 
-    .nav-item-left { display: flex; align-items: center; gap: 11px; }
-    .nav-item:hover { background-color: var(--surface-hover); color: var(--text-primary); }
-    .nav-item.is-active { background-color: var(--accent-soft); color: #0369a1; }
+    .nav-item:hover,
+    .nav-item:focus-visible {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+    }
 
-    .nav-count {
+    .nav-item.active {
+      background-color: var(--primary-soft);
+      color: var(--primary-active);
+      border-color: #bae6fd;
+    }
+
+    .nav-item.danger {
+      color: var(--danger);
+      margin-top: auto;
+    }
+
+    .nav-badge {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background-color: var(--accent);
-      color: #ffffff;
-      font-size: 0.74rem;
-      font-weight: 700;
+      min-width: 22px;
+      text-align: center;
     }
 
     .sidebar-footer {
-      padding: 12px;
+      padding: 14px 16px;
       border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
-    .sidebar-backdrop {
+    .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       background-color: rgba(15, 23, 42, 0.5);
       z-index: 55;
     }
-    .sidebar-backdrop.is-open { display: block; }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
 
     .main-column {
       flex: 1;
+      margin-left: var(--sidebar-width);
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -244,31 +245,48 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: var(--bg);
+      background-color: var(--bg-page);
       border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
 
-    .menu-btn {
+    .mobile-menu-btn {
       display: none;
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-sm);
-      background-color: var(--bg);
-      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
       align-items: center;
       justify-content: center;
     }
 
-    .topbar-title { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .page-heading {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
 
     .connection-badge {
       display: inline-flex;
@@ -276,74 +294,101 @@
       gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--warning); }
-    .connection-badge.is-online { border-color: #bbf7d0; background-color: var(--success-bg); color: var(--success); }
-    .connection-badge.is-online .status-dot { background-color: var(--success); }
-    .connection-badge.is-offline { border-color: #fecaca; background-color: var(--danger-bg); color: var(--danger); }
-    .connection-badge.is-offline .status-dot { background-color: var(--danger); }
+    .connection-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--warning);
+    }
 
-    .notif-wrap { position: relative; }
+    .connection-badge.connected {
+      border-color: #a7f3d0;
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
 
-    .icon-btn {
+    .connection-badge.connected .connection-dot {
+      background-color: var(--success);
+    }
+
+    .connection-badge.disconnected {
+      border-color: #fecaca;
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .connection-badge.disconnected .connection-dot {
+      background-color: var(--danger);
+    }
+
+    .bell-btn {
       position: relative;
       width: 40px;
       height: 40px;
-      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background-color: var(--bg);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color var(--transition);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color var(--transition), border-color var(--transition);
     }
-    .icon-btn:hover { background-color: var(--surface-hover); }
 
-    .notif-badge {
+    .bell-btn:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--primary);
+    }
+
+    .bell-count {
       position: absolute;
       top: -5px;
       right: -5px;
-      min-width: 19px;
-      height: 19px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 5px;
       border-radius: 999px;
-      background-color: var(--danger);
+      background-color: var(--primary);
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       display: none;
       align-items: center;
       justify-content: center;
     }
-    .notif-badge.visible { display: inline-flex; }
 
-    .notif-dropdown {
+    .bell-count.visible {
+      display: flex;
+    }
+
+    .notif-popover {
+      display: none;
       position: absolute;
-      right: 0;
       top: 48px;
+      right: 0;
       width: 360px;
-      max-width: calc(100vw - 24px);
-      background-color: var(--bg);
+      max-width: calc(100vw - 32px);
+      background-color: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-md);
       z-index: 80;
-      display: none;
-      flex-direction: column;
-      max-height: 440px;
       overflow: hidden;
     }
-    .notif-dropdown.is-open { display: flex; }
 
-    .notif-dropdown-header {
+    .notif-popover.open {
+      display: block;
+    }
+
+    .notif-popover-header {
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -353,509 +398,798 @@
       font-size: 0.9rem;
     }
 
-    .notif-list { overflow-y: auto; }
+    .notif-popover-list {
+      max-height: 320px;
+      overflow-y: auto;
+    }
 
-    .notif-item {
+    .notif-row {
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      background-color: var(--bg);
+      cursor: pointer;
       transition: background-color var(--transition);
     }
-    .notif-item.is-unread { background-color: var(--info-bg); }
-    .notif-item:hover { background-color: var(--surface-hover); }
-    .notif-item-title { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
-    .notif-item-meta { font-size: 0.8rem; color: var(--text-secondary); }
-    .notif-item-actions { display: flex; gap: 10px; margin-top: 4px; }
 
-    .link-btn {
-      border: none;
-      background: transparent;
-      color: var(--accent);
+    .notif-row:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .notif-row.unread {
+      background-color: var(--primary-soft);
+    }
+
+    .content-area {
+      padding: 24px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    /* Cards & Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 0;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-    .link-btn:hover { text-decoration: underline; }
 
-    .content-area { padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; }
-
-    .banner-alert {
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      line-height: 1.5;
+    .stat-value {
+      margin-top: 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
     }
-    .banner-alert.is-error { background-color: var(--danger-bg); border-color: #fecaca; color: #991b1b; }
-    .banner-alert.is-warning { background-color: var(--warning-bg); border-color: #fde68a; color: #92400e; }
-    .banner-alert.is-success { background-color: var(--success-bg); border-color: #bbf7d0; color: #065f46; }
 
-    .panel {
-      background-color: var(--bg);
+    .panel-card {
+      background-color: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 22px;
       box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
     }
 
     .panel-header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .panel-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .stat-card {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
-
-    .stat-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .stat-value { margin-top: 6px; font-size: 1.65rem; font-weight: 700; color: var(--text-primary); }
-
-    .activity-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .activity-item {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-label { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
-
-    .form-control {
-      width: 100%;
-      min-height: 42px;
-      padding: 9px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg);
-      color: var(--text-primary);
-      transition: border-color var(--transition), box-shadow var(--transition);
+    .panel-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
     }
 
-    textarea.form-control { min-height: 96px; resize: vertical; }
-    .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-
-    .visuals-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-    .visuals-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-
-    .visual-row {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      background-color: var(--surface);
-      margin-bottom: 12px;
-      display: grid;
-      grid-template-columns: 120px 1fr auto;
-      gap: 14px;
-      align-items: start;
-    }
-
-    .visual-preview-box {
-      width: 120px;
-      height: 84px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--bg);
-      overflow: hidden;
+    .quick-actions {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 4px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
 
-    .visual-preview-box img, .visual-preview-box iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
-    .visual-controls { display: flex; flex-direction: column; gap: 8px; }
-    .visual-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; }
-    .visual-warning { color: var(--warning); font-size: 0.82rem; font-weight: 600; }
-    .visual-actions { display: flex; flex-direction: column; gap: 6px; }
+    .dashboard-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       min-height: 40px;
-      padding: 0 16px;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.9rem;
       border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
       transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
 
-    .btn-sm { min-height: 34px; padding: 0 11px; font-size: 0.82rem; }
-    .btn-primary { background-color: var(--accent); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background-color: var(--accent-hover); }
-    .btn-secondary { background-color: var(--bg); border-color: var(--border-strong); color: var(--text-primary); }
-    .btn-secondary:hover:not(:disabled) { background-color: var(--surface-hover); }
-    .btn-danger { background-color: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
-    .btn-danger:hover:not(:disabled) { background-color: #fee2e2; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
 
-    .filters-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      background-color: #7dd3fc;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background-color: #fee2e2;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.93rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* Visual Manager */
+    .visual-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .visual-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background-color: var(--bg-surface);
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .visual-thumb {
+      width: 112px;
+      height: 76px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: #e2e8f0;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .visual-thumb img,
+    .visual-thumb video,
+    .visual-thumb iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .visual-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Filters & Tables */
+    .toolbar-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
 
     .table-wrap {
-      width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background-color: var(--bg);
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background-color: var(--surface); font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
-    tr:last-child td { border-bottom: none; }
-    tr.is-new-order td { background-color: var(--info-bg); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background-color: var(--bg-page);
+    }
 
-    .thumb-sm { width: 56px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); background-color: var(--surface); }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
 
-    .pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
-    .pill-published { background-color: var(--success-bg); color: var(--success); }
-    .pill-draft { background-color: var(--surface-hover); color: var(--text-secondary); }
-    .pill-pending { background-color: var(--warning-bg); color: var(--warning); }
-    .pill-processing { background-color: var(--info-bg); color: var(--info); }
-    .pill-completed { background-color: var(--success-bg); color: var(--success); }
-    .pill-rejected { background-color: var(--danger-bg); color: var(--danger); }
-    .pill-type { background-color: var(--accent-soft); color: #0369a1; }
+    th {
+      background-color: var(--bg-surface);
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
 
-    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .table-thumb {
+      width: 56px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+    }
 
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .status-pill.published,
+    .status-pill.Completed {
+      background-color: var(--success-bg);
+      border-color: #a7f3d0;
+      color: var(--success);
+    }
+
+    .status-pill.draft,
+    .status-pill.Pending {
+      background-color: var(--warning-bg);
+      border-color: #fde68a;
+      color: var(--warning);
+    }
+
+    .status-pill.Processing {
+      background-color: var(--primary-soft);
+      border-color: #bae6fd;
+      color: var(--primary-active);
+    }
+
+    .status-pill.Rejected {
+      background-color: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .alert-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .alert-box.visible {
+      display: block;
+    }
+
+    .alert-box.error {
+      background-color: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .alert-box.success {
+      background-color: var(--success-bg);
+      border-color: #a7f3d0;
+      color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Modals */
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
       z-index: 120;
-      background-color: rgba(15, 23, 42, 0.6);
-      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
-    .modal-backdrop.is-open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal-dialog {
       width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      background-color: var(--bg);
+      max-width: 760px;
+      max-height: 92vh;
+      background-color: var(--bg-page);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     }
 
-    .modal-header { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .modal-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
-    .modal-body { padding: 20px 22px; overflow-y: auto; }
-
-    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .detail-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; background-color: var(--surface); }
-    .detail-box.full { grid-column: 1 / -1; }
-    .detail-key { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 3px; }
-    .detail-val { font-size: 0.92rem; color: var(--text-primary); word-break: break-word; }
-
-    .preview-card { max-width: 420px; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background-color: var(--bg); }
-    .preview-media { aspect-ratio: 16 / 10; background-color: var(--surface); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .preview-media img, .preview-media iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
-
-    @media (max-width: 900px) {
-      .sidebar { position: fixed; left: 0; transform: translateX(-100%); }
-      .sidebar.is-open { transform: translateX(0); }
-      .menu-btn { display: inline-flex; }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    @media (max-width: 640px) {
-      .form-grid, .detail-grid { grid-template-columns: 1fr; }
-      .visual-row { grid-template-columns: 1fr; }
-      .visual-preview-box { width: 100%; height: 150px; }
-      .content-area { padding: 16px; }
+    .modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    .detail-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .detail-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      margin-top: 3px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .preview-card {
+      max-width: 380px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--bg-page);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 10px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-gallery img,
+    .preview-gallery video,
+    .preview-gallery iframe {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 0;
+    }
+
+    .preview-body {
+      padding: 18px;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1120px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dashboard-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-column {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .form-grid,
+      .detail-grid,
+      .visual-item {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-
-    <div id="loginView" class="login-shell">
-    <div class="login-card">
-      <div class="brand-row">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </span>
+  <!-- Authentication Screen -->
+  <div class="auth-shell" id="authShell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">AD</div>
         <div>
-          <h1 class="login-title">Admin Sign In</h1>
-          <div style="font-size:0.82rem;color:var(--text-muted);">Catalogue &amp; Order Management</div>
+          <div style="font-weight: 800; font-size: 1.05rem;">BeOneIII Admin</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Private Control Centre</div>
         </div>
       </div>
 
-      <p class="login-subtitle">Sign in with your authorized Firebase administrator account to manage products and orders.</p>
+      <h1 class="auth-title">Administrator Sign In</h1>
+      <p class="auth-subtitle">Sign in with your authorized Firebase Email/Password account to manage products and orders.</p>
 
-      <div id="loginError" class="banner-alert is-error" hidden role="alert"></div>
+      <div class="alert-box error" id="authErrorBox" role="alert"></div>
 
       <form id="loginForm" novalidate>
-        <div class="form-group" style="margin-bottom:14px;">
-          <label for="loginEmail" class="form-label">Administrator Email</label>
-          <input type="email" id="loginEmail" class="form-control" required autocomplete="username" placeholder="admin@example.com" />
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" for="loginEmail">Administrator Email</label>
+          <input class="form-control" type="email" id="loginEmail" autocomplete="email" required />
         </div>
 
-        <div class="form-group" style="margin-bottom:20px;">
-          <label for="loginPassword" class="form-label">Password</label>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label" for="loginPassword">Password</label>
           <div class="password-wrap">
-            <input type="password" id="loginPassword" class="form-control" required autocomplete="current-password" placeholder="Enter your password" style="padding-right:42px;" />
-            <button type="button" id="togglePasswordBtn" class="password-toggle" aria-label="Show password" aria-pressed="false">
-              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
+            <input class="form-control" type="password" id="loginPassword" autocomplete="current-password" required style="padding-right: 74px;" />
+            <button type="button" class="password-toggle" id="togglePasswordBtn">Show</button>
           </div>
         </div>
 
-        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;min-height:44px;">
-          Sign In
-        </button>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign In</button>
       </form>
     </div>
   </div>
 
-  <div id="dashboardView" class="app-shell" hidden>
-    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <!-- Authenticated Admin Dashboard -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-    <aside id="sidebar" class="sidebar" aria-label="Admin navigation">
+  <div class="admin-shell" id="adminShell">
+    <aside class="sidebar" id="sidebar" aria-label="Administrator navigation">
       <div class="sidebar-header">
-        <div class="brand-row" style="margin:0;">
-          <span class="brand-mark" style="width:32px;height:32px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-          </span>
-          <span style="font-weight:700;font-size:0.98rem;">Admin Panel</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="brand-mark">AD</div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.98rem;">BeOneIII Admin</div>
+            <div style="font-size: 0.74rem; color: var(--text-muted);">working-e9c52</div>
+          </div>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <button type="button" class="nav-item is-active" data-section="overview"><span class="nav-item-left">Dashboard Overview</span></button>
-        <button type="button" class="nav-item" data-section="create"><span class="nav-item-left">Create Product</span></button>
-        <button type="button" class="nav-item" data-section="products"><span class="nav-item-left">Manage Products</span></button>
+        <button type="button" class="nav-item active" data-section="overview">Dashboard Overview</button>
+        <button type="button" class="nav-item" data-section="create">Create Product</button>
+        <button type="button" class="nav-item" data-section="products">Manage Products</button>
         <button type="button" class="nav-item" data-section="incoming">
-          <span class="nav-item-left">Incoming Orders</span>
-          <span id="navIncomingBadge" class="nav-count" style="display:none;">0</span>
+          <span>Incoming Orders</span>
+          <span class="nav-badge" id="sidebarPendingBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-section="history"><span class="nav-item-left">Order History</span></button>
+        <button type="button" class="nav-item" data-section="history">Order History</button>
         <button type="button" class="nav-item" data-section="notifications">
-          <span class="nav-item-left">Notifications</span>
-          <span id="navNotifBadge" class="nav-count" style="display:none;">0</span>
+          <span>Notifications</span>
+          <span class="nav-badge" id="sidebarUnreadBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-section="settings"><span class="nav-item-left">Settings</span></button>
+        <button type="button" class="nav-item" data-section="settings">Settings</button>
+        <button type="button" class="nav-item danger" id="sidebarLogoutBtn">Logout</button>
       </nav>
 
-      <div class="sidebar-footer">
-        <button type="button" id="sidebarLogoutBtn" class="btn btn-secondary" style="width:100%;">Logout</button>
-      </div>
+      <div class="sidebar-footer" id="sidebarAdminEmail"></div>
     </aside>
 
     <div class="main-column">
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" id="mobileMenuBtn" class="menu-btn" aria-label="Toggle navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <h2 id="pageTitle" class="topbar-title">Dashboard Overview</h2>
+          <h1 class="page-heading" id="topbarTitle">Dashboard Overview</h1>
         </div>
 
         <div class="topbar-right">
-          <div id="connectionBadge" class="connection-badge" role="status">
-            <span class="status-dot"></span>
+          <div class="connection-badge" id="connectionBadge" role="status">
+            <span class="connection-dot"></span>
             <span id="connectionText">Connecting...</span>
           </div>
 
-          <div class="notif-wrap">
-            <button type="button" id="notifBellBtn" class="icon-btn" aria-label="Notifications" aria-expanded="false">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-              </svg>
-              <span id="notifBadge" class="notif-badge">0</span>
-            </button>
+          <button type="button" class="bell-btn" id="notifBellBtn" aria-label="Notifications">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="bell-count" id="bellCount">0</span>
+          </button>
 
-            <div id="notifDropdown" class="notif-dropdown" role="region" aria-label="Order notifications">
-              <div class="notif-dropdown-header">
-                <span>Notifications</span>
-                <button type="button" id="dropdownMarkAllBtn" class="link-btn">Mark all read</button>
-              </div>
-              <div id="notifDropdownList" class="notif-list"></div>
+          <div class="notif-popover" id="notifPopover">
+            <div class="notif-popover-header">
+              <span>Order Notifications</span>
+              <button type="button" class="btn btn-sm btn-secondary" id="popoverMarkAllBtn">Mark all read</button>
             </div>
+            <div class="notif-popover-list" id="notifPopoverList"></div>
           </div>
         </div>
       </header>
 
       <main class="content-area">
-        <div id="configWarning" class="banner-alert is-warning" hidden role="alert">
-          <strong>Database URL note:</strong> Using default Realtime Database URL for <code>ordering-855c8</code>. Confirm your exact URL in Firebase Console and update your Realtime Database Rules.
-        </div>
+        <div class="alert-box" id="globalAlertBox" role="alert"></div>
 
-        <div id="globalToast" class="banner-alert is-success" hidden role="status"></div>
-        <div id="globalError" class="banner-alert is-error" hidden role="alert"></div>
+        <!-- 1. Dashboard Overview -->
+        <section class="section-panel active" id="section-overview">
+          <div class="stats-grid" id="statsGrid"></div>
 
-        <section id="section-overview" class="section-panel">
-          <div class="stats-grid">
-            <div class="stat-card"><div class="stat-label">Published Products</div><div class="stat-value" id="statPublished">0</div></div>
-            <div class="stat-card"><div class="stat-label">Normal Products</div><div class="stat-value" id="statNormal">0</div></div>
-            <div class="stat-card"><div class="stat-label">Link Products</div><div class="stat-value" id="statLink">0</div></div>
-            <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value" id="statOrdersTotal">0</div></div>
-            <div class="stat-card"><div class="stat-label">New (Unread)</div><div class="stat-value" id="statOrdersNew">0</div></div>
-            <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="statOrdersPending">0</div></div>
-            <div class="stat-card"><div class="stat-label">Processing</div><div class="stat-value" id="statOrdersProcessing">0</div></div>
-            <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value" id="statOrdersCompleted">0</div></div>
-            <div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-value" id="statOrdersRejected">0</div></div>
+          <div class="quick-actions">
+            <button type="button" class="btn btn-primary" data-goto="create">Create New Product</button>
+            <button type="button" class="btn btn-secondary" data-goto="incoming">View Incoming Orders</button>
+            <button type="button" class="btn btn-secondary" data-goto="products">Manage Products</button>
           </div>
 
-          <div class="panel">
-            <div class="panel-header"><h3 class="panel-title">Recent Activity</h3></div>
-            <div id="recentActivityList" class="activity-list">
-              <div class="activity-item" style="color:var(--text-muted);">No recent activity yet.</div>
+          <div class="dashboard-two-col">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2 class="panel-title">Recent Products</h2>
+              </div>
+              <div id="overviewRecentProducts"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2 class="panel-title">Recent Orders & Status Updates</h2>
+              </div>
+              <div id="overviewRecentOrders"></div>
             </div>
           </div>
         </section>
 
-        <section id="section-create" class="section-panel" hidden>
-          <div class="panel">
+        <!-- 2. Create / Edit Product -->
+        <section class="section-panel" id="section-create">
+          <div class="panel-card">
             <div class="panel-header">
-              <h3 id="productFormHeading" class="panel-title">Create Product</h3>
-              <span id="editingProductBadge" class="pill pill-type" hidden>Editing Existing Product</span>
+              <h2 class="panel-title" id="productFormHeading">Create New Product</h2>
+              <button type="button" class="btn btn-sm btn-secondary" id="resetProductFormBtn">Reset Form</button>
             </div>
 
+            <div class="alert-box" id="productFormAlert"></div>
+
             <form id="productForm" novalidate>
+              <input type="hidden" id="editingProductId" value="" />
+              <input type="hidden" id="editingCreatedAt" value="" />
+
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="prodName" class="form-label">Product Name *</label>
-                  <input type="text" id="prodName" class="form-control" required placeholder="e.g., Business Paper Bags" />
+                  <label class="form-label" for="productName">Product Name *</label>
+                  <input class="form-control" type="text" id="productName" maxlength="200" required placeholder="e.g., Business Paper Bags" />
                 </div>
 
                 <div class="form-group">
-                  <label for="prodType" class="form-label">Product Type *</label>
-                  <select id="prodType" class="form-control">
-                    <option value="normal">Normal Product (Place Order Now)</option>
-                    <option value="link">Link Product (Click Now)</option>
+                  <label class="form-label" for="productType">Product Type *</label>
+                  <select class="form-control" id="productType">
+                    <option value="normal">Normal Product (Orderable)</option>
+                    <option value="link">Link Product (External / Promo)</option>
                   </select>
                 </div>
 
                 <div class="form-group full">
-                  <label for="prodDescription" class="form-label">Product Description *</label>
-                  <textarea id="prodDescription" class="form-control" required placeholder="Describe the product, materials, turnaround, or destination..."></textarea>
+                  <label class="form-label" for="productDescription">Product Description *</label>
+                  <textarea class="form-control" id="productDescription" maxlength="5000" required placeholder="Describe specifications, materials, or promotion..."></textarea>
                 </div>
 
-                <div class="form-group normal-only-field">
-                  <label for="prodPrice" class="form-label">Price (optional)</label>
-                  <input type="text" id="prodPrice" class="form-control" placeholder="e.g., $45 / 100 pcs" />
+                <div class="form-group" id="priceFieldGroup">
+                  <label class="form-label" for="productPrice">Price Information (optional)</label>
+                  <input class="form-control" type="text" id="productPrice" maxlength="100" placeholder="e.g., $45 / 100 pcs or Price on request" />
                 </div>
 
-                <div class="form-group normal-only-field">
-                  <label for="prodKeywords" class="form-label">Category / Keywords (optional)</label>
-                  <input type="text" id="prodKeywords" class="form-control" placeholder="bags, printing, packaging" />
+                <div class="form-group" id="keywordsFieldGroup">
+                  <label class="form-label" for="productKeywords">Search Keywords (optional)</label>
+                  <input class="form-control" type="text" id="productKeywords" maxlength="200" placeholder="e.g., bags, kraft, packaging" />
                 </div>
 
-                <div class="form-group link-only-field" hidden>
-                  <label for="prodDestinationUrl" class="form-label">Destination URL *</label>
-                  <input type="url" id="prodDestinationUrl" class="form-control" placeholder="https://example.com/offer" />
+                <!-- Link Product Fields -->
+                <div class="form-group" id="destinationUrlGroup" style="display: none;">
+                  <label class="form-label" for="destinationUrl">Destination URL (HTTPS/HTTP) *</label>
+                  <input class="form-control" type="url" id="destinationUrl" maxlength="500" placeholder="https://example.com" />
                 </div>
 
-                <div class="form-group link-only-field" hidden>
-                  <label for="prodLinkBehaviour" class="form-label">Link Opening Behaviour *</label>
-                  <select id="prodLinkBehaviour" class="form-control">
-                    <option value="external">Open externally (new tab)</option>
-                    <option value="internal">Open internally (same tab)</option>
+                <div class="form-group" id="linkBehaviourGroup" style="display: none;">
+                  <label class="form-label" for="linkBehaviour">Link Opening Behaviour *</label>
+                  <select class="form-control" id="linkBehaviour">
+                    <option value="external">Open Externally (New Tab)</option>
+                    <option value="internal">Open Internally (Same Tab)</option>
                   </select>
                 </div>
+
+                <!-- Visual Manager -->
+                <div class="form-group full">
+                  <div class="panel-header" style="margin-bottom: 6px;">
+                    <label class="form-label" style="margin: 0;">Product Visuals (Images & Videos)</label>
+                    <div class="action-group">
+                      <button type="button" class="btn btn-sm btn-secondary" id="addImageVisualBtn">+ Add Image URL</button>
+                      <button type="button" class="btn btn-sm btn-secondary" id="addVideoVisualBtn">+ Add Video URL</button>
+                    </div>
+                  </div>
+                  <div style="font-size: 0.82rem; color: var(--text-muted);">
+                    Paste direct HTTPS image/video links or Google Drive sharing links (ensure Drive permissions allow public viewing).
+                  </div>
+                  <div class="visual-list" id="visualList"></div>
+                </div>
               </div>
 
-              <div class="visuals-section">
-                <div class="panel-header" style="margin-bottom:10px;">
-                  <h4 style="margin:0;font-size:1rem;font-weight:700;">PRODUCT VISUALS</h4>
-                  <span style="font-size:0.82rem;color:var(--text-muted);">First visual is used as primary preview. Supports Google Drive &amp; HTTPS URLs.</span>
-                </div>
-
-                <div class="visuals-toolbar">
-                  <button type="button" id="addImageVisualBtn" class="btn btn-secondary btn-sm">+ Add Image URL</button>
-                  <button type="button" id="addVideoVisualBtn" class="btn btn-secondary btn-sm">+ Add Video URL</button>
-                  <button type="button" id="addAnotherVisualBtn" class="btn btn-secondary btn-sm">+ Add Another Visual</button>
-                </div>
-
-                <div id="visualsList"></div>
-              </div>
-
-              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
-                <button type="button" id="saveDraftBtn" class="btn btn-secondary">Save as Draft</button>
-                <button type="button" id="previewProductBtn" class="btn btn-secondary">Preview Product</button>
-                <button type="submit" id="publishProductBtn" class="btn btn-primary">Publish Product</button>
-                <button type="button" id="cancelProductEditBtn" class="btn btn-secondary" style="margin-left:auto;">Cancel</button>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="previewProductBtn">Preview Product</button>
+                <button type="button" class="btn btn-secondary" id="saveDraftBtn">Save as Draft</button>
+                <button type="submit" class="btn btn-primary" id="publishProductBtn">Publish Product</button>
               </div>
             </form>
           </div>
         </section>
 
-        <section id="section-products" class="section-panel" hidden>
-          <div class="panel">
+        <!-- 3. Manage Products -->
+        <section class="section-panel" id="section-products">
+          <div class="panel-card">
             <div class="panel-header">
-              <h3 class="panel-title">Manage Products</h3>
-              <button type="button" id="goCreateProductBtn" class="btn btn-primary btn-sm">+ Create Product</button>
+              <h2 class="panel-title">Manage Products</h2>
+              <button type="button" class="btn btn-sm btn-primary" data-goto="create">+ Create Product</button>
             </div>
 
-            <div class="filters-bar">
-              <input type="search" id="prodSearchInput" class="form-control" style="max-width:260px;" placeholder="Search products..." />
-              <select id="prodTypeFilter" class="form-control" style="max-width:180px;">
+            <div class="toolbar-row">
+              <input class="form-control" type="search" id="productSearchInput" placeholder="Search products by name or description..." style="max-width: 320px;" />
+              <select class="form-control" id="productTypeFilter" style="max-width: 190px;">
                 <option value="all">All Types</option>
-                <option value="normal">Normal Product</option>
-                <option value="link">Link Product</option>
+                <option value="normal">Normal Products</option>
+                <option value="link">Link Products</option>
               </select>
-              <select id="prodStatusFilter" class="form-control" style="max-width:180px;">
+              <select class="form-control" id="productStatusFilter" style="max-width: 190px;">
                 <option value="all">All Statuses</option>
                 <option value="published">Published</option>
                 <option value="draft">Draft</option>
               </select>
-              <select id="prodSortSelect" class="form-control" style="max-width:180px;">
+              <select class="form-control" id="productSortSelect" style="max-width: 170px;">
                 <option value="newest">Newest First</option>
                 <option value="oldest">Oldest First</option>
               </select>
@@ -865,7 +1199,7 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Thumbnail</th>
+                    <th>Visual</th>
                     <th>Name</th>
                     <th>Type</th>
                     <th>Status</th>
@@ -874,339 +1208,691 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody id="productsTableBody">
-                  <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px;">No products found.</td></tr>
-                </tbody>
+                <tbody id="productsTableBody"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <section id="section-incoming" class="section-panel" hidden>
-          <div class="panel">
-            <div class="panel-header"><h3 class="panel-title">Incoming Orders</h3></div>
-            <div class="filters-bar">
-              <input type="search" id="incomingSearch" class="form-control" style="max-width:280px;" placeholder="Search order ID, product, business..." />
-              <select id="incomingStatusFilter" class="form-control" style="max-width:180px;">
-                <option value="all">All Statuses</option>
-                <option value="Pending">Pending</option>
-                <option value="Processing">Processing</option>
-                <option value="Completed">Completed</option>
-                <option value="Rejected">Rejected</option>
-              </select>
-              <select id="incomingSort" class="form-control" style="max-width:180px;">
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
-              </select>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Order ID</th>
-                    <th>Product</th>
-                    <th>Business</th>
-                    <th>Qty</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="incomingOrdersBody">
-                  <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px;">No orders yet.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section id="section-history" class="section-panel" hidden>
-          <div class="panel">
-            <div class="panel-header"><h3 class="panel-title">Order History</h3></div>
-            <div class="filters-bar">
-              <input type="search" id="historySearch" class="form-control" style="max-width:280px;" placeholder="Search historical orders..." />
-              <select id="historyStatusFilter" class="form-control" style="max-width:180px;">
-                <option value="all">All Statuses</option>
-                <option value="Pending">Pending</option>
-                <option value="Processing">Processing</option>
-                <option value="Completed">Completed</option>
-                <option value="Rejected">Rejected</option>
-              </select>
-              <select id="historySort" class="form-control" style="max-width:180px;">
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
-              </select>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Order ID</th>
-                    <th>Product</th>
-                    <th>Business</th>
-                    <th>Qty</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="historyOrdersBody">
-                  <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px;">No historical orders.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section id="section-notifications" class="section-panel" hidden>
-          <div class="panel">
+        <!-- 4. Incoming Orders -->
+        <section class="section-panel" id="section-incoming">
+          <div class="panel-card">
             <div class="panel-header">
-              <h3 class="panel-title">Notification History</h3>
-              <div style="display:flex;gap:8px;">
-                <button type="button" id="markAllReadBtn" class="btn btn-secondary btn-sm">Mark All as Read</button>
-                <button type="button" id="clearNotificationsBtn" class="btn btn-danger btn-sm">Clear History</button>
+              <h2 class="panel-title">Incoming Orders</h2>
+            </div>
+
+            <div class="toolbar-row">
+              <input class="form-control" type="search" id="incomingSearchInput" placeholder="Search order ID, business, product..." style="max-width: 320px;" />
+              <select class="form-control" id="incomingStatusFilter" style="max-width: 180px;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <select class="form-control" id="incomingSortSelect" style="max-width: 170px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Business Name</th>
+                    <th>Qty</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="incomingOrdersBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="incomingPagination"></div>
+          </div>
+        </section>
+
+        <!-- 5. Order History -->
+        <section class="section-panel" id="section-history">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Order History</h2>
+            </div>
+
+            <div class="toolbar-row">
+              <input class="form-control" type="search" id="historySearchInput" placeholder="Search order ID, business, product..." style="max-width: 320px;" />
+              <select class="form-control" id="historyStatusFilter" style="max-width: 180px;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <select class="form-control" id="historySortSelect" style="max-width: 170px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Product Snapshot</th>
+                    <th>Business Name</th>
+                    <th>Qty</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyOrdersBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="historyPagination"></div>
+          </div>
+        </section>
+
+        <!-- 6. Notifications -->
+        <section class="section-panel" id="section-notifications">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Notification Centre</h2>
+              <div class="action-group">
+                <button type="button" class="btn btn-sm btn-secondary" id="markAllReadBtn">Mark All as Read</button>
+                <button type="button" class="btn btn-sm btn-danger" id="clearNotificationsBtn">Clear All</button>
               </div>
             </div>
-            <div id="notificationsPageList" class="activity-list"></div>
+
+            <div class="toolbar-row">
+              <select class="form-control" id="notifFilterSelect" style="max-width: 200px;">
+                <option value="all">All Notifications</option>
+                <option value="unread">Unread Only</option>
+                <option value="read">Read Only</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th>Message</th>
+                    <th>Product</th>
+                    <th>Business</th>
+                    <th>Time</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="notificationsTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-                <section id="section-settings" class="section-panel" hidden>
-          <div class="panel" style="max-width:640px;">
-            <div class="panel-header"><h3 class="panel-title">Settings</h3></div>
+        <!-- 7. Settings -->
+        <section class="section-panel" id="section-settings">
+          <div class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 16px;">Administrator Settings</h2>
             <div class="detail-grid">
-              <div class="detail-box"><div class="detail-key">Admin Email</div><div class="detail-val" id="settingsEmail">—</div></div>
-              <div class="detail-box"><div class="detail-key">Firebase Connection</div><div class="detail-val" id="settingsConnection">—</div></div>
+              <div class="detail-item">
+                <div class="detail-label">Administrator Email</div>
+                <div class="detail-value" id="settingsEmail"></div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Administrator UID</div>
+                <div class="detail-value">E2IEjo2mmQVeiR8Kyf4p4ZyexKK2</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Firebase Project</div>
+                <div class="detail-value">working-e9c52</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Realtime Database</div>
+                <div class="detail-value">https://working-e9c52-default-rtdb.firebaseio.com/</div>
+              </div>
             </div>
-            <label style="display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:600;cursor:pointer;">
-              <input type="checkbox" id="soundToggleInput" />
-              <span>Play subtle notification sound for incoming orders</span>
+
+            <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; margin-top: 12px;">
+              <input type="checkbox" id="soundPrefCheckbox" />
+              <span>Enable subtle sound alert for new incoming orders (off by default)</span>
             </label>
-            <button type="button" id="settingsLogoutBtn" class="btn btn-danger">Logout</button>
           </div>
         </section>
       </main>
     </div>
   </div>
 
-  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
-    <div class="modal-dialog" style="max-width:500px;">
-      <div class="modal-header">
-        <h3 id="previewModalTitle" class="modal-title">Customer Storefront Preview</h3>
-        <button type="button" id="closePreviewModalBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-      <div id="previewModalBody" class="modal-body"></div>
-    </div>
-  </div>
-
-  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+  <!-- Product Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="orderModalTitle" class="modal-title">Order Details</h3>
-        <button type="button" id="closeOrderModalBtn" class="btn btn-secondary btn-sm">Close</button>
+        <h2 class="modal-title">Storefront Product Preview</h2>
+        <button type="button" class="btn btn-sm btn-secondary" id="closePreviewModalBtn">Close</button>
       </div>
-      <div id="orderModalBody" class="modal-body"></div>
+      <div class="modal-body" id="previewModalBody"></div>
     </div>
   </div>
 
- <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  <!-- Order Detail Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="orderModalTitle">Order Details</h2>
+        <button type="button" class="btn btn-sm btn-secondary" id="closeOrderModalBtn">Close</button>
+      </div>
+      <div class="modal-body" id="orderModalBody"></div>
+      <div class="modal-footer" id="orderModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 460px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalText" style="margin: 0; color: var(--text-secondary);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import {
       getDatabase,
       ref,
-      onValue,
-      push,
+      get,
       set,
       update,
       remove,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+      push,
+      onValue,
+      serverTimestamp,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
+    // Exact supplied Firebase configuration
     const firebaseConfig = {
-      apiKey: "AIzaSyD7xhzzmB8SQLLd8lkfCz3tC-aUvfAWNhs",
-      authDomain: "ordering-855c8.firebaseapp.com",
-      projectId: "ordering-855c8",
-      storageBucket: "ordering-855c8.firebasestorage.app",
-      messagingSenderId: "1017929240623",
-      appId: "1:1017929240623:web:4ee4b387d278b9b0fa36da",
-      databaseURL: "https://ordering-855c8-default-rtdb.firebaseio.com"
+      apiKey: "AIzaSyBLNbyiUjs4OH3vRbQX9uhqRcLWwTISuVQ",
+      authDomain: "working-e9c52.firebaseapp.com",
+      databaseURL: "https://working-e9c52-default-rtdb.firebaseio.com",
+      projectId: "working-e9c52",
+      storageBucket: "working-e9c52.firebasestorage.app",
+      messagingSenderId: "395671039355",
+      appId: "1:395671039355:web:cdcb6125a57c180fb7a1de",
+      measurementId: "G-NDJ57G65B5"
     };
 
+    const ADMIN_EMAIL = "beoneiiigroup@gmail.com";
+    const ADMIN_UID = "E2IEjo2mmQVeiR8Kyf4p4ZyexKK2";
+
+    const PATHS = {
+      products: "products",
+      publicProducts: "publicProducts",
+      orders: "orders",
+      adminNotifications: "adminNotifications"
+    };
+
+    const VALID_ORDER_STATUSES = ["Pending", "Processing", "Completed", "Rejected"];
+    const ORDERS_PAGE_SIZE = 15;
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const database = getDatabase(app);
+
     const state = {
+      user: null,
       activeSection: "overview",
       products: [],
       orders: [],
       notifications: [],
-      knownOrderIds: new Set(),
-      ordersInitialized: false,
-      editingProductId: null,
       draftVisuals: [],
-      soundEnabled: localStorage.getItem("admin_notif_sound") === "true",
-      unsubscribers: []
+      soundEnabled: false,
+      listeners: [],
+      incomingPage: 1,
+      historyPage: 1,
+      confirmCallback: null,
+      knownOrderIdsInitialized: false
     };
 
-    const els = {
-      loginView: document.getElementById("loginView"),
-      dashboardView: document.getElementById("dashboardView"),
+    const dom = {
+      authShell: document.getElementById("authShell"),
+      adminShell: document.getElementById("adminShell"),
+      loginForm: document.getElementById("loginForm"),
+      loginEmail: document.getElementById("loginEmail"),
+      loginPassword: document.getElementById("loginPassword"),
+      togglePasswordBtn: document.getElementById("togglePasswordBtn"),
+      loginSubmitBtn: document.getElementById("loginSubmitBtn"),
+      authErrorBox: document.getElementById("authErrorBox"),
       sidebar: document.getElementById("sidebar"),
-      sidebarBackdrop: document.getElementById("sidebarBackdrop"),
+      drawerBackdrop: document.getElementById("drawerBackdrop"),
       mobileMenuBtn: document.getElementById("mobileMenuBtn"),
-      pageTitle: document.getElementById("pageTitle"),
+      sidebarLogoutBtn: document.getElementById("sidebarLogoutBtn"),
+      sidebarAdminEmail: document.getElementById("sidebarAdminEmail"),
+      topbarTitle: document.getElementById("topbarTitle"),
       connectionBadge: document.getElementById("connectionBadge"),
       connectionText: document.getElementById("connectionText"),
-      configWarning: document.getElementById("configWarning"),
-      globalToast: document.getElementById("globalToast"),
-      globalError: document.getElementById("globalError"),
-      notifBellBtn: document.getElementById("notifBellBtn"),
-      notifBadge: document.getElementById("notifBadge"),
-      notifDropdown: document.getElementById("notifDropdown"),
-      notifDropdownList: document.getElementById("notifDropdownList"),
-      dropdownMarkAllBtn: document.getElementById("dropdownMarkAllBtn"),
-      navIncomingBadge: document.getElementById("navIncomingBadge"),
-      navNotifBadge: document.getElementById("navNotifBadge"),
-      productForm: document.getElementById("productForm"),
+      globalAlertBox: document.getElementById("globalAlertBox"),
+      bellBtn: document.getElementById("notifBellBtn"),
+      bellCount: document.getElementById("bellCount"),
+      notifPopover: document.getElementById("notifPopover"),
+      notifPopoverList: document.getElementById("notifPopoverList"),
+      popoverMarkAllBtn: document.getElementById("popoverMarkAllBtn"),
+      sidebarPendingBadge: document.getElementById("sidebarPendingBadge"),
+      sidebarUnreadBadge: document.getElementById("sidebarUnreadBadge"),
+      statsGrid: document.getElementById("statsGrid"),
+      overviewRecentProducts: document.getElementById("overviewRecentProducts"),
+      overviewRecentOrders: document.getElementById("overviewRecentOrders"),
       productFormHeading: document.getElementById("productFormHeading"),
-      editingProductBadge: document.getElementById("editingProductBadge"),
-      prodName: document.getElementById("prodName"),
-      prodType: document.getElementById("prodType"),
-      prodDescription: document.getElementById("prodDescription"),
-      prodPrice: document.getElementById("prodPrice"),
-      prodKeywords: document.getElementById("prodKeywords"),
-      prodDestinationUrl: document.getElementById("prodDestinationUrl"),
-      prodLinkBehaviour: document.getElementById("prodLinkBehaviour"),
-      visualsList: document.getElementById("visualsList"),
+      productFormAlert: document.getElementById("productFormAlert"),
+      productForm: document.getElementById("productForm"),
+      editingProductId: document.getElementById("editingProductId"),
+      editingCreatedAt: document.getElementById("editingCreatedAt"),
+      productName: document.getElementById("productName"),
+      productType: document.getElementById("productType"),
+      productDescription: document.getElementById("productDescription"),
+      productPrice: document.getElementById("productPrice"),
+      productKeywords: document.getElementById("productKeywords"),
+      destinationUrlGroup: document.getElementById("destinationUrlGroup"),
+      destinationUrl: document.getElementById("destinationUrl"),
+      linkBehaviourGroup: document.getElementById("linkBehaviourGroup"),
+      linkBehaviour: document.getElementById("linkBehaviour"),
+      visualList: document.getElementById("visualList"),
       addImageVisualBtn: document.getElementById("addImageVisualBtn"),
       addVideoVisualBtn: document.getElementById("addVideoVisualBtn"),
-      addAnotherVisualBtn: document.getElementById("addAnotherVisualBtn"),
-      saveDraftBtn: document.getElementById("saveDraftBtn"),
       previewProductBtn: document.getElementById("previewProductBtn"),
+      saveDraftBtn: document.getElementById("saveDraftBtn"),
       publishProductBtn: document.getElementById("publishProductBtn"),
-      cancelProductEditBtn: document.getElementById("cancelProductEditBtn"),
-      prodSearchInput: document.getElementById("prodSearchInput"),
-      prodTypeFilter: document.getElementById("prodTypeFilter"),
-      prodStatusFilter: document.getElementById("prodStatusFilter"),
-      prodSortSelect: document.getElementById("prodSortSelect"),
+      resetProductFormBtn: document.getElementById("resetProductFormBtn"),
+      productSearchInput: document.getElementById("productSearchInput"),
+      productTypeFilter: document.getElementById("productTypeFilter"),
+      productStatusFilter: document.getElementById("productStatusFilter"),
+      productSortSelect: document.getElementById("productSortSelect"),
       productsTableBody: document.getElementById("productsTableBody"),
-      incomingSearch: document.getElementById("incomingSearch"),
+      incomingSearchInput: document.getElementById("incomingSearchInput"),
       incomingStatusFilter: document.getElementById("incomingStatusFilter"),
-      incomingSort: document.getElementById("incomingSort"),
+      incomingSortSelect: document.getElementById("incomingSortSelect"),
       incomingOrdersBody: document.getElementById("incomingOrdersBody"),
-      historySearch: document.getElementById("historySearch"),
+      incomingPagination: document.getElementById("incomingPagination"),
+      historySearchInput: document.getElementById("historySearchInput"),
       historyStatusFilter: document.getElementById("historyStatusFilter"),
-      historySort: document.getElementById("historySort"),
+      historySortSelect: document.getElementById("historySortSelect"),
       historyOrdersBody: document.getElementById("historyOrdersBody"),
-      notificationsPageList: document.getElementById("notificationsPageList"),
+      historyPagination: document.getElementById("historyPagination"),
+      notifFilterSelect: document.getElementById("notifFilterSelect"),
+      notificationsTableBody: document.getElementById("notificationsTableBody"),
       markAllReadBtn: document.getElementById("markAllReadBtn"),
       clearNotificationsBtn: document.getElementById("clearNotificationsBtn"),
       settingsEmail: document.getElementById("settingsEmail"),
-      settingsConnection: document.getElementById("settingsConnection"),
-      soundToggleInput: document.getElementById("soundToggleInput"),
+      soundPrefCheckbox: document.getElementById("soundPrefCheckbox"),
       previewModal: document.getElementById("previewModal"),
       previewModalBody: document.getElementById("previewModalBody"),
       closePreviewModalBtn: document.getElementById("closePreviewModalBtn"),
       orderModal: document.getElementById("orderModal"),
+      orderModalTitle: document.getElementById("orderModalTitle"),
       orderModalBody: document.getElementById("orderModalBody"),
-      closeOrderModalBtn: document.getElementById("closeOrderModalBtn")
+      orderModalFooter: document.getElementById("orderModalFooter"),
+      closeOrderModalBtn: document.getElementById("closeOrderModalBtn"),
+      confirmModal: document.getElementById("confirmModal"),
+      confirmModalTitle: document.getElementById("confirmModalTitle"),
+      confirmModalText: document.getElementById("confirmModalText"),
+      confirmCancelBtn: document.getElementById("confirmCancelBtn"),
+      confirmProceedBtn: document.getElementById("confirmProceedBtn")
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+    // =========================================================================
+    // UTILITIES & URL / MEDIA HELPERS
+    // =========================================================================
 
-    if (els.loginView) els.loginView.hidden = true;
-    if (els.dashboardView) els.dashboardView.hidden = false;
-    if (els.configWarning) els.configWarning.hidden = false;
-    if (els.settingsEmail) els.settingsEmail.textContent = "Direct / No-Auth Test Mode";
-    if (els.soundToggleInput) els.soundToggleInput.checked = state.soundEnabled;
-
-    function showToast(msg) {
-      els.globalToast.textContent = msg;
-      els.globalToast.hidden = false;
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { els.globalToast.hidden = true; }, 3500);
+    function showGlobalAlert(type, message) {
+      dom.globalAlertBox.textContent = message;
+      dom.globalAlertBox.className = `alert-box visible ${type}`;
+      clearTimeout(showGlobalAlert._timer);
+      showGlobalAlert._timer = setTimeout(() => {
+        dom.globalAlertBox.className = "alert-box";
+      }, 5000);
     }
 
-    function showError(msg) {
-      els.globalError.textContent = msg;
-      els.globalError.hidden = false;
+    function showFormAlert(type, message) {
+      dom.productFormAlert.textContent = message;
+      dom.productFormAlert.className = `alert-box visible ${type}`;
     }
 
-    function clearError() {
-      els.globalError.textContent = "";
-      els.globalError.hidden = true;
+    function clearFormAlert() {
+      dom.productFormAlert.className = "alert-box";
+      dom.productFormAlert.textContent = "";
     }
 
-    function setConnectionStatus(mode, label) {
-      els.connectionBadge.classList.remove("is-online", "is-offline");
-      if (mode) els.connectionBadge.classList.add(mode);
-      els.connectionText.textContent = label;
-      els.settingsConnection.textContent = label;
-    }
-
-    function sanitizeUrl(rawUrl) {
-      if (typeof rawUrl !== "string") return "";
-      const trimmed = rawUrl.trim();
+    function sanitizeSafeUrl(raw) {
+      if (typeof raw !== "string") return "";
+      const trimmed = raw.trim();
       if (!trimmed) return "";
       try {
         const parsed = new URL(trimmed);
-        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+        return "";
       } catch {
         return "";
       }
     }
 
-    function parseMediaSource(rawUrl, declaredType) {
-      const safeUrl = sanitizeUrl(rawUrl);
-      const type = String(declaredType || "image").toLowerCase() === "video" ? "video" : "image";
-      if (!safeUrl) return { valid: false, type, originalUrl: "", previewUrl: "", isDrive: false };
+    function extractGoogleDriveId(url) {
+      const patterns = [
+        /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i,
+        /drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i,
+        /drive\.google\.com\/uc\?.*?id=([a-zA-Z0-9_-]+)/i,
+        /drive\.google\.com\/thumbnail\?.*?id=([a-zA-Z0-9_-]+)/i
+      ];
+      for (const re of patterns) {
+        const m = url.match(re);
+        if (m && m[1]) return m[1];
+      }
+      return null;
+    }
 
-      const driveFile = safeUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
-      const driveParam = safeUrl.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/i);
-      const fileId = (driveFile && driveFile[1]) || (driveParam && driveParam[1]) || null;
-
-      if (fileId) {
+    function resolveMedia(visual) {
+      const safeUrl = sanitizeSafeUrl(visual.url);
+      if (!safeUrl) return { kind: "invalid", src: "" };
+      const driveId = extractGoogleDriveId(safeUrl);
+      if (visual.type === "video") {
+        if (driveId) {
+          return { kind: "iframe", src: `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview` };
+        }
+        return { kind: "video", src: safeUrl };
+      }
+      if (driveId) {
         return {
-          valid: true,
-          type,
-          originalUrl: safeUrl,
-          previewUrl: type === "video"
-            ? `https://drive.google.com/file/d/${fileId}/preview`
-            : `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`,
-          fallbackPreviewUrl: `https://drive.google.com/file/d/${fileId}/preview`,
-          isDrive: true
+          kind: "image",
+          src: `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w800`,
+          fallback: `https://drive.google.com/uc?export=view&id=${encodeURIComponent(driveId)}`
         };
       }
+      return { kind: "image", src: safeUrl };
+    }
 
-      return { valid: true, type, originalUrl: safeUrl, previewUrl: safeUrl, isDrive: false };
+    function normalizeVisuals(rawVisuals) {
+      if (!rawVisuals || typeof rawVisuals !== "object") return [];
+      const arr = Array.isArray(rawVisuals) ? rawVisuals : Object.values(rawVisuals);
+      return arr
+        .filter((v) => v && typeof v === "object" && typeof v.url === "string" && v.url.trim())
+        .map((v, i) => ({
+          type: v.type === "video" ? "video" : "image",
+          url: v.url.trim(),
+          position: typeof v.position === "number" ? v.position : i
+        }))
+        .sort((a, b) => a.position - b.position);
+    }
+
+    function visualsToObject(visualsArray) {
+      const obj = {};
+      visualsArray.forEach((v, idx) => {
+        const safe = sanitizeSafeUrl(v.url);
+        if (safe) {
+          obj[`visual_${idx + 1}`] = {
+            type: v.type === "video" ? "video" : "image",
+            url: safe,
+            position: idx
+          };
+        }
+      });
+      return obj;
     }
 
     function formatDate(ts) {
-      if (!ts) return "—";
-      const d = new Date(Number(ts));
-      return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString();
+      if (!ts || typeof ts !== "number") return "—";
+      try {
+        return new Date(ts).toLocaleString();
+      } catch {
+        return "—";
+      }
     }
 
-    function playNotificationTone() {
+    function playSubtleNotificationBeep() {
       if (!state.soundEnabled) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
-        osc.frequency.value = 740;
-        gain.gain.value = 0.06;
+        osc.frequency.value = 660;
+        gain.gain.value = 0.04;
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.16);
-      } catch {}
+        osc.stop(ctx.currentTime + 0.14);
+      } catch {
+        // Ignore audio errors
+      }
     }
 
-    function handleLogoutNotice() {
-      showToast("Auth is disabled in this test build.");
+    function openConfirmModal(title, message, onProceed) {
+      dom.confirmModalTitle.textContent = title;
+      dom.confirmModalText.textContent = message;
+      state.confirmCallback = onProceed;
+      dom.confirmModal.classList.add("open");
     }
 
-    document.getElementById("sidebarLogoutBtn")?.addEventListener("click", handleLogoutNotice);
-    document.getElementById("settingsLogoutBtn")?.addEventListener("click", handleLogoutNotice);
+    function closeConfirmModal() {
+      dom.confirmModal.classList.remove("open");
+      state.confirmCallback = null;
+    }
+
+    // =========================================================================
+    // AUTHENTICATION & LISTENER LIFECYCLE
+    // =========================================================================
+
+    function cleanupListeners() {
+      state.listeners.forEach((unsub) => {
+        try { unsub(); } catch { /* ignore */ }
+      });
+      state.listeners = [];
+      state.products = [];
+      state.orders = [];
+      state.notifications = [];
+      state.knownOrderIdsInitialized = false;
+    }
+
+    function isAuthorizedAdmin(user) {
+      if (!user) return false;
+      const emailMatch = (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      return user.uid === ADMIN_UID && emailMatch;
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      dom.authErrorBox.className = "alert-box";
+      const email = dom.loginEmail.value.trim();
+      const password = dom.loginPassword.value;
+
+      if (!email || !password) {
+        dom.authErrorBox.textContent = "Please enter both email and password.";
+        dom.authErrorBox.className = "alert-box visible error";
+        return;
+      }
+
+      dom.loginSubmitBtn.disabled = true;
+      dom.loginSubmitBtn.textContent = "Signing in...";
+
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        if (!isAuthorizedAdmin(cred.user)) {
+          await signOut(auth);
+          dom.authErrorBox.textContent = "Access denied. This account is not authorized as administrator.";
+          dom.authErrorBox.className = "alert-box visible error";
+        }
+      } catch {
+        dom.authErrorBox.textContent = "Authentication failed. Check your credentials and try again.";
+        dom.authErrorBox.className = "alert-box visible error";
+      } finally {
+        dom.loginSubmitBtn.disabled = false;
+        dom.loginSubmitBtn.textContent = "Sign In";
+      }
+    }
+
+    async function handleLogout() {
+      cleanupListeners();
+      closeMobileDrawer();
+      try {
+        await signOut(auth);
+      } catch {
+        showGlobalAlert("error", "Unable to sign out cleanly.");
+      }
+    }
+
+    function attachAdminListeners() {
+      cleanupListeners();
+
+      const connRef = ref(database, ".info/connected");
+      const unsubConn = onValue(connRef, (snap) => {
+        const connected = snap.val() === true;
+        dom.connectionBadge.classList.remove("connected", "disconnected");
+        dom.connectionBadge.classList.add(connected ? "connected" : "disconnected");
+        dom.connectionText.textContent = connected ? "Live" : "Offline";
+      });
+      state.listeners.push(unsubConn);
+
+      const productsRef = ref(database, PATHS.products);
+      const unsubProducts = onValue(productsRef, (snap) => {
+        const val = snap.val() || {};
+        state.products = Object.entries(val).map(([id, data]) => ({
+          id,
+          name: data?.name || "Untitled",
+          description: data?.description || "",
+          type: data?.type === "link" ? "link" : "normal",
+          status: data?.status === "published" ? "published" : "draft",
+          price: data?.price || "",
+          keywords: data?.keywords || "",
+          destinationUrl: data?.destinationUrl || "",
+          linkBehaviour: data?.linkBehaviour === "internal" ? "internal" : "external",
+          visuals: normalizeVisuals(data?.visuals),
+          createdAt: typeof data?.createdAt === "number" ? data.createdAt : 0,
+          updatedAt: typeof data?.updatedAt === "number" ? data.updatedAt : 0
+        }));
+        renderOverview();
+        renderProductsTable();
+      }, () => {
+        showGlobalAlert("error", "Failed to load master products.");
+      });
+      state.listeners.push(unsubProducts);
+
+      const notifsRef = ref(database, PATHS.adminNotifications);
+      const unsubNotifs = onValue(notifsRef, (snap) => {
+        const val = snap.val() || {};
+        state.notifications = Object.entries(val)
+          .map(([key, n]) => ({
+            id: key,
+            orderId: n?.orderId || key,
+            productName: n?.productName || "Product",
+            businessName: n?.businessName || "",
+            message: n?.message || "A new order has been received.",
+            createdAt: typeof n?.createdAt === "number" ? n.createdAt : 0,
+            read: Boolean(n?.read)
+          }))
+          .sort((a, b) => b.createdAt - a.createdAt);
+        renderNotifications();
+      });
+      state.listeners.push(unsubNotifs);
+
+      const ordersRef = ref(database, PATHS.orders);
+      const unsubOrders = onValue(ordersRef, async (snap) => {
+        const val = snap.val() || {};
+        const parsedOrders = Object.entries(val).map(([id, o]) => ({
+          id,
+          productId: o?.productId || "",
+          productName: o?.productName || o?.productSnapshot?.name || "Product",
+          productSnapshot: o?.productSnapshot || {},
+          customer: o?.customer || {},
+          status: VALID_ORDER_STATUSES.includes(o?.status) ? o.status : "Pending",
+          createdAt: typeof o?.createdAt === "number" ? o.createdAt : 0
+        }));
+
+        const previousIds = new Set(state.orders.map((o) => o.id));
+        state.orders = parsedOrders;
+
+        // Reconcile persistent notifications without duplicating existing ones
+        for (const order of parsedOrders) {
+          const notifRef = ref(database, `${PATHS.adminNotifications}/${order.id}`);
+          try {
+            await runTransaction(notifRef, (current) => {
+              if (current !== null) return current;
+              return {
+                orderId: order.id,
+                productName: order.productName,
+                businessName: order.customer?.businessName || "",
+                message: "A new order has been received.",
+                createdAt: order.createdAt || Date.now(),
+                read: false
+              };
+            });
+          } catch {
+            // Ignore transient transaction conflicts
+          }
+        }
+
+        if (state.knownOrderIdsInitialized) {
+          const arrived = parsedOrders.filter((o) => !previousIds.has(o.id));
+          if (arrived.length > 0) {
+            playSubtleNotificationBeep();
+            showGlobalAlert("success", `${arrived.length} new order${arrived.length > 1 ? "s" : ""} received.`);
+          }
+        } else {
+          state.knownOrderIdsInitialized = true;
+        }
+
+        renderOverview();
+        renderOrdersTables();
+      }, () => {
+        showGlobalAlert("error", "Failed to load customer orders.");
+      });
+      state.listeners.push(unsubOrders);
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user && isAuthorizedAdmin(user)) {
+        state.user = user;
+        dom.authShell.style.display = "none";
+        dom.adminShell.classList.add("active");
+        dom.sidebarAdminEmail.textContent = user.email || ADMIN_EMAIL;
+        dom.settingsEmail.textContent = user.email || ADMIN_EMAIL;
+        attachAdminListeners();
+      } else {
+        if (user) {
+          await signOut(auth);
+        }
+        state.user = null;
+        cleanupListeners();
+        dom.adminShell.classList.remove("active");
+        dom.authShell.style.display = "flex";
+      }
+    });
+
+    // =========================================================================
+    // NAVIGATION & DRAWER
+    // =========================================================================
 
     const SECTION_TITLES = {
       overview: "Dashboard Overview",
@@ -1218,578 +1904,1052 @@
       settings: "Settings"
     };
 
-    function switchSection(section) {
-      state.activeSection = section;
-      els.pageTitle.textContent = SECTION_TITLES[section] || "Dashboard";
-      document.querySelectorAll(".section-panel").forEach((el) => { el.hidden = el.id !== `section-${section}`; });
-      document.querySelectorAll(".nav-item").forEach((btn) => { btn.classList.toggle("is-active", btn.dataset.section === section); });
-      els.sidebar.classList.remove("is-open");
-      els.sidebarBackdrop.classList.remove("is-open");
-      els.notifDropdown.classList.remove("is-open");
-    }
+    function switchSection(sectionName) {
+      if (!SECTION_TITLES[sectionName]) return;
+      state.activeSection = sectionName;
+      dom.topbarTitle.textContent = SECTION_TITLES[sectionName];
 
-    document.querySelectorAll(".nav-item").forEach((btn) => btn.addEventListener("click", () => switchSection(btn.dataset.section)));
-    document.getElementById("goCreateProductBtn").addEventListener("click", () => { resetProductForm(); switchSection("create"); });
-    els.mobileMenuBtn.addEventListener("click", () => { els.sidebar.classList.toggle("is-open"); els.sidebarBackdrop.classList.toggle("is-open"); });
-    els.sidebarBackdrop.addEventListener("click", () => { els.sidebar.classList.remove("is-open"); els.sidebarBackdrop.classList.remove("is-open"); });
-
-    function startRealtimeListeners() {
-      clearError();
-
-      state.unsubscribers.push(onValue(ref(db, ".info/connected"), (snap) => {
-        setConnectionStatus(snap.val() === true ? "is-online" : "is-offline", snap.val() === true ? "Live" : "Offline");
-      }));
-
-      state.unsubscribers.push(onValue(ref(db, "products"), (snap) => {
-        const val = snap.val() || {};
-        state.products = Object.entries(val).map(([id, p]) => ({
-          id,
-          name: p?.name || "Untitled Product",
-          description: p?.description || "",
-          type: p?.type === "link" ? "link" : "normal",
-          price: p?.price || "",
-          keywords: p?.keywords || "",
-          destinationUrl: p?.destinationUrl || "",
-          linkBehaviour: p?.linkBehaviour === "internal" ? "internal" : "external",
-          status: p?.status === "published" ? "published" : "draft",
-          visuals: p?.visuals && typeof p.visuals === "object"
-            ? Object.entries(p.visuals)
-                .map(([vid, v]) => ({ id: vid, type: v?.type || "image", url: v?.url || "", position: Number(v?.position) || 0 }))
-                .sort((a, b) => a.position - b.position)
-            : [],
-          createdAt: Number(p?.createdAt) || 0,
-          updatedAt: Number(p?.updatedAt) || 0
-        }));
-        renderProductsTable();
-        renderOverview();
-      }, (err) => showError(`Products sync error: ${err.message}`)));
-
-      state.unsubscribers.push(onValue(ref(db, "orders"), (snap) => {
-        const val = snap.val() || {};
-        const parsedOrders = Object.entries(val).map(([id, o]) => ({
-          id,
-          productId: o?.productId || "",
-          productName: o?.productName || o?.productSnapshot?.name || "Order",
-          productSnapshot: o?.productSnapshot || {},
-          customer: o?.customer || {},
-          status: o?.status || "Pending",
-          createdAt: Number(o?.createdAt) || 0
-        }));
-
-        if (state.ordersInitialized) {
-          parsedOrders.forEach((order) => {
-            if (!state.knownOrderIds.has(order.id)) {
-              createAdminNotificationForOrder(order);
-              playNotificationTone();
-            }
-          });
-        }
-        state.knownOrderIds = new Set(parsedOrders.map((o) => o.id));
-        state.ordersInitialized = true;
-        state.orders = parsedOrders;
-        renderOrdersTables();
-        renderOverview();
-      }, (err) => showError(`Orders sync error: ${err.message}`)));
-
-      state.unsubscribers.push(onValue(ref(db, "adminNotifications"), (snap) => {
-        const val = snap.val() || {};
-        state.notifications = Object.entries(val)
-          .map(([id, n]) => ({ id, ...n }))
-          .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-        renderNotifications();
-      }, (err) => showError(`Notifications sync error: ${err.message}`)));
-    }
-
-    async function createAdminNotificationForOrder(order) {
-      const newRef = push(ref(db, "adminNotifications"));
-      await set(newRef, {
-        orderId: order.id,
-        productName: order.productName,
-        businessName: order.customer?.businessName || "Customer",
-        read: false,
-        createdAt: order.createdAt || Date.now()
+      document.querySelectorAll(".nav-item[data-section]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.section === sectionName);
       });
+      document.querySelectorAll(".section-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `section-${sectionName}`);
+      });
+      dom.notifPopover.classList.remove("open");
+      closeMobileDrawer();
     }
+
+    function closeMobileDrawer() {
+      dom.sidebar.classList.remove("open");
+      dom.drawerBackdrop.classList.remove("open");
+    }
+
+    // =========================================================================
+    // DASHBOARD OVERVIEW
+    // =========================================================================
 
     function renderOverview() {
-      const published = state.products.filter((p) => p.status === "published").length;
-      const normal = state.products.filter((p) => p.type === "normal").length;
-      const link = state.products.filter((p) => p.type === "link").length;
-      const unread = state.notifications.filter((n) => !n.read).length;
+      const totalProducts = state.products.length;
+      const publishedCount = state.products.filter((p) => p.status === "published").length;
+      const draftCount = state.products.filter((p) => p.status === "draft").length;
+      const normalCount = state.products.filter((p) => p.type === "normal").length;
+      const linkCount = state.products.filter((p) => p.type === "link").length;
 
-      document.getElementById("statPublished").textContent = published;
-      document.getElementById("statNormal").textContent = normal;
-      document.getElementById("statLink").textContent = link;
-      document.getElementById("statOrdersTotal").textContent = state.orders.length;
-      document.getElementById("statOrdersNew").textContent = unread;
-      document.getElementById("statOrdersPending").textContent = state.orders.filter((o) => o.status === "Pending").length;
-      document.getElementById("statOrdersProcessing").textContent = state.orders.filter((o) => o.status === "Processing").length;
-      document.getElementById("statOrdersCompleted").textContent = state.orders.filter((o) => o.status === "Completed").length;
-      document.getElementById("statOrdersRejected").textContent = state.orders.filter((o) => o.status === "Rejected").length;
+      const totalOrders = state.orders.length;
+      const pendingCount = state.orders.filter((o) => o.status === "Pending").length;
+      const processingCount = state.orders.filter((o) => o.status === "Processing").length;
+      const completedCount = state.orders.filter((o) => o.status === "Completed").length;
+      const rejectedCount = state.orders.filter((o) => o.status === "Rejected").length;
 
-      const activity = [];
-      state.orders.slice().sort((a, b) => b.createdAt - a.createdAt).slice(0, 4).forEach((o) => {
-        activity.push({ ts: o.createdAt, text: `Order "${o.productName}" from ${o.customer?.businessName || "Customer"} (${o.status})` });
+      dom.sidebarPendingBadge.textContent = String(pendingCount);
+
+      const stats = [
+        { label: "Total Products", value: totalProducts },
+        { label: "Published", value: publishedCount },
+        { label: "Drafts", value: draftCount },
+        { label: "Normal / Link", value: `${normalCount} / ${linkCount}` },
+        { label: "Total Orders", value: totalOrders },
+        { label: "Pending Orders", value: pendingCount },
+        { label: "Processing", value: processingCount },
+        { label: "Completed", value: completedCount },
+        { label: "Rejected", value: rejectedCount },
+        { label: "Unread Alerts", value: state.notifications.filter((n) => !n.read).length }
+      ];
+
+      dom.statsGrid.innerHTML = "";
+      stats.forEach((s) => {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+        const lbl = document.createElement("div");
+        lbl.className = "stat-label";
+        lbl.textContent = s.label;
+        const val = document.createElement("div");
+        val.className = "stat-value";
+        val.textContent = String(s.value);
+        card.appendChild(lbl);
+        card.appendChild(val);
+        dom.statsGrid.appendChild(card);
       });
-      state.products.filter((p) => p.status === "published").slice(0, 4).forEach((p) => {
-        activity.push({ ts: p.updatedAt || p.createdAt, text: `Published product "${p.name}" (${p.type})` });
-      });
-      activity.sort((a, b) => b.ts - a.ts);
 
-      const listEl = document.getElementById("recentActivityList");
-      listEl.innerHTML = activity.length
-        ? activity.slice(0, 6).map((item) => `<div class="activity-item"><span>${escapeHtml(item.text)}</span><span style="color:var(--text-muted);font-size:0.8rem;">${escapeHtml(formatDate(item.ts))}</span></div>`).join("")
-        : `<div class="activity-item" style="color:var(--text-muted);">No recent activity yet.</div>`;
+      // Recent Products
+      const recentProds = [...state.products]
+        .sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt))
+        .slice(0, 5);
+      dom.overviewRecentProducts.innerHTML = "";
+      if (!recentProds.length) {
+        dom.overviewRecentProducts.innerHTML = '<div class="empty-state">No products yet.</div>';
+      } else {
+        recentProds.forEach((p) => {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;";
+          const left = document.createElement("div");
+          left.innerHTML = `<strong></strong><div style="font-size:0.8rem;color:var(--text-muted);"></div>`;
+          left.querySelector("strong").textContent = p.name;
+          left.querySelector("div").textContent = `${p.type === "link" ? "Link" : "Normal"} · ${formatDate(p.updatedAt || p.createdAt)}`;
+          const pill = document.createElement("span");
+          pill.className = `status-pill ${p.status}`;
+          pill.textContent = p.status;
+          row.appendChild(left);
+          row.appendChild(pill);
+          dom.overviewRecentProducts.appendChild(row);
+        });
+      }
+
+      // Recent Orders
+      const recentOrders = [...state.orders]
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .slice(0, 5);
+      dom.overviewRecentOrders.innerHTML = "";
+      if (!recentOrders.length) {
+        dom.overviewRecentOrders.innerHTML = '<div class="empty-state">No orders received yet.</div>';
+      } else {
+        recentOrders.forEach((o) => {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;cursor:pointer;";
+          row.addEventListener("click", () => openOrderModal(o.id));
+          const left = document.createElement("div");
+          left.innerHTML = `<strong></strong><div style="font-size:0.8rem;color:var(--text-muted);"></div>`;
+          left.querySelector("strong").textContent = o.productName;
+          left.querySelector("div").textContent = `${o.customer?.businessName || "Customer"} · ${formatDate(o.createdAt)}`;
+          const pill = document.createElement("span");
+          pill.className = `status-pill ${o.status}`;
+          pill.textContent = o.status;
+          row.appendChild(left);
+          row.appendChild(pill);
+          dom.overviewRecentOrders.appendChild(row);
+        });
+      }
     }
 
-    els.prodType.addEventListener("change", () => {
-      const isLink = els.prodType.value === "link";
-      document.querySelectorAll(".normal-only-field").forEach((el) => { el.hidden = isLink; });
-      document.querySelectorAll(".link-only-field").forEach((el) => { el.hidden = !isLink; });
-    });
+    // =========================================================================
+    // PRODUCT FORM & VISUAL MANAGER
+    // =========================================================================
 
-    function addVisualRow(type = "image", url = "") {
-      state.draftVisuals.push({ type, url });
-      renderVisualsManager();
+    function syncProductTypeFields() {
+      const isLink = dom.productType.value === "link";
+      dom.priceFieldGroup.style.display = isLink ? "none" : "flex";
+      dom.keywordsFieldGroup.style.display = isLink ? "none" : "flex";
+      dom.destinationUrlGroup.style.display = isLink ? "flex" : "none";
+      dom.linkBehaviourGroup.style.display = isLink ? "flex" : "none";
     }
 
-    function renderVisualsManager() {
-      els.visualsList.innerHTML = "";
+    function addVisualSlot(type = "image", url = "") {
+      state.draftVisuals.push({
+        type: type === "video" ? "video" : "image",
+        url
+      });
+      renderVisualManager();
+    }
+
+    function renderVisualManager() {
+      dom.visualList.innerHTML = "";
       if (!state.draftVisuals.length) {
-        els.visualsList.innerHTML = `<div style="color:var(--text-muted);font-size:0.88rem;padding:10px 0;">No visuals added yet. Click "+ Add Image URL" or "+ Add Video URL".</div>`;
+        dom.visualList.innerHTML = '<div class="empty-state">No visuals added yet. Add image or video URLs above.</div>';
         return;
       }
 
-      state.draftVisuals.forEach((v, idx) => {
-        const parsed = parseMediaSource(v.url, v.type);
-        const row = document.createElement("div");
-        row.className = "visual-row";
+      state.draftVisuals.forEach((vis, idx) => {
+        const item = document.createElement("div");
+        item.className = "visual-item";
 
-        const previewBox = document.createElement("div");
-        previewBox.className = "visual-preview-box";
-        if (parsed.valid) {
-          if (parsed.type === "video" && parsed.isDrive) {
-            previewBox.innerHTML = `<iframe src="${parsed.previewUrl}" title="Preview"></iframe>`;
-          } else if (parsed.type === "image") {
-            const img = document.createElement("img");
-            img.src = parsed.previewUrl;
-            img.alt = "Preview";
-            img.addEventListener("error", () => { previewBox.textContent = "Preview warning"; });
-            previewBox.appendChild(img);
-          } else {
-            previewBox.textContent = "Video URL";
-          }
+        const thumb = document.createElement("div");
+        thumb.className = "visual-thumb";
+        const resolved = resolveMedia(vis);
+        if (resolved.kind === "image") {
+          const img = document.createElement("img");
+          img.src = resolved.src;
+          img.alt = `Visual ${idx + 1}`;
+          img.addEventListener("error", () => {
+            if (resolved.fallback && img.dataset.fb !== "1") {
+              img.dataset.fb = "1";
+              img.src = resolved.fallback;
+              return;
+            }
+            thumb.textContent = "Preview failed";
+          });
+          thumb.appendChild(img);
+        } else if (resolved.kind === "video") {
+          const vid = document.createElement("video");
+          vid.src = resolved.src;
+          vid.muted = true;
+          vid.preload = "metadata";
+          thumb.appendChild(vid);
+        } else if (resolved.kind === "iframe") {
+          const ifr = document.createElement("iframe");
+          ifr.src = resolved.src;
+          ifr.title = `Preview ${idx + 1}`;
+          thumb.appendChild(ifr);
         } else {
-          previewBox.textContent = v.url ? "Invalid URL" : "Empty";
+          thumb.textContent = vis.url ? "Invalid URL" : `Slot ${idx + 1}`;
         }
+
+        const fields = document.createElement("div");
+        fields.className = "form-grid";
+        fields.style.gap = "8px";
+
+        const typeSel = document.createElement("select");
+        typeSel.className = "form-control";
+        typeSel.innerHTML = '<option value="image">Image</option><option value="video">Video</option>';
+        typeSel.value = vis.type;
+        typeSel.addEventListener("change", () => {
+          state.draftVisuals[idx].type = typeSel.value;
+          renderVisualManager();
+        });
+
+        const urlInp = document.createElement("input");
+        urlInp.className = "form-control";
+        urlInp.type = "url";
+        urlInp.placeholder = "https://... or Google Drive share link";
+        urlInp.value = vis.url;
+        urlInp.addEventListener("change", () => {
+          state.draftVisuals[idx].url = urlInp.value.trim();
+          renderVisualManager();
+        });
+
+        fields.appendChild(typeSel);
+        fields.appendChild(urlInp);
 
         const controls = document.createElement("div");
         controls.className = "visual-controls";
 
-        const metaLine = document.createElement("div");
-        metaLine.className = "visual-meta-line";
-        metaLine.innerHTML = `<strong>#${idx + 1}</strong> ${idx === 0 ? '<span class="pill pill-type">Primary</span>' : ""}`;
-
-        const typeSelect = document.createElement("select");
-        typeSelect.className = "form-control";
-        typeSelect.style.maxWidth = "140px";
-        typeSelect.innerHTML = `<option value="image">Image</option><option value="video">Video</option>`;
-        typeSelect.value = v.type;
-        typeSelect.addEventListener("change", () => { state.draftVisuals[idx].type = typeSelect.value; renderVisualsManager(); });
-        metaLine.appendChild(typeSelect);
-
-        const urlInput = document.createElement("input");
-        urlInput.type = "url";
-        urlInput.className = "form-control";
-        urlInput.placeholder = "Paste Google Drive share link or HTTPS image/video URL";
-        urlInput.value = v.url;
-        urlInput.addEventListener("change", () => { state.draftVisuals[idx].url = urlInput.value.trim(); renderVisualsManager(); });
-
-        controls.appendChild(metaLine);
-        controls.appendChild(urlInput);
-
-        if (v.url && !parsed.valid) {
-          const warn = document.createElement("div");
-          warn.className = "visual-warning";
-          warn.textContent = "Warning: URL must use https:// or http://.";
-          controls.appendChild(warn);
-        }
-
-        const actions = document.createElement("div");
-        actions.className = "visual-actions";
-
         const upBtn = document.createElement("button");
         upBtn.type = "button";
-        upBtn.className = "btn btn-secondary btn-sm";
-        upBtn.textContent = "Move Up";
+        upBtn.className = "btn btn-sm btn-secondary";
+        upBtn.textContent = "Up";
         upBtn.disabled = idx === 0;
         upBtn.addEventListener("click", () => {
           [state.draftVisuals[idx - 1], state.draftVisuals[idx]] = [state.draftVisuals[idx], state.draftVisuals[idx - 1]];
-          renderVisualsManager();
+          renderVisualManager();
         });
 
-        const setFirstBtn = document.createElement("button");
-        setFirstBtn.type = "button";
-        setFirstBtn.className = "btn btn-secondary btn-sm";
-        setFirstBtn.textContent = "Set First";
-        setFirstBtn.disabled = idx === 0;
-        setFirstBtn.addEventListener("click", () => {
-          const [picked] = state.draftVisuals.splice(idx, 1);
-          state.draftVisuals.unshift(picked);
-          renderVisualsManager();
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn btn-sm btn-secondary";
+        downBtn.textContent = "Down";
+        downBtn.disabled = idx === state.draftVisuals.length - 1;
+        downBtn.addEventListener("click", () => {
+          [state.draftVisuals[idx + 1], state.draftVisuals[idx]] = [state.draftVisuals[idx], state.draftVisuals[idx + 1]];
+          renderVisualManager();
         });
 
-        const rmBtn = document.createElement("button");
-        rmBtn.type = "button";
-        rmBtn.className = "btn btn-danger btn-sm";
-        rmBtn.textContent = "Remove";
-        rmBtn.addEventListener("click", () => { state.draftVisuals.splice(idx, 1); renderVisualsManager(); });
+        const remBtn = document.createElement("button");
+        remBtn.type = "button";
+        remBtn.className = "btn btn-sm btn-danger";
+        remBtn.textContent = "Remove";
+        remBtn.addEventListener("click", () => {
+          state.draftVisuals.splice(idx, 1);
+          renderVisualManager();
+        });
 
-        actions.appendChild(upBtn);
-        actions.appendChild(setFirstBtn);
-        actions.appendChild(rmBtn);
+        controls.appendChild(upBtn);
+        controls.appendChild(downBtn);
+        controls.appendChild(remBtn);
 
-        row.appendChild(previewBox);
-        row.appendChild(controls);
-        row.appendChild(actions);
-        els.visualsList.appendChild(row);
+        item.appendChild(thumb);
+        item.appendChild(fields);
+        item.appendChild(controls);
+        dom.visualList.appendChild(item);
       });
     }
-
-    els.addImageVisualBtn.addEventListener("click", () => addVisualRow("image", ""));
-    els.addVideoVisualBtn.addEventListener("click", () => addVisualRow("video", ""));
-    els.addAnotherVisualBtn.addEventListener("click", () => addVisualRow("image", ""));
 
     function resetProductForm() {
-      state.editingProductId = null;
+      dom.productForm.reset();
+      dom.editingProductId.value = "";
+      dom.editingCreatedAt.value = "";
+      dom.productFormHeading.textContent = "Create New Product";
       state.draftVisuals = [];
-      els.productForm.reset();
-      els.productFormHeading.textContent = "Create Product";
-      els.editingProductBadge.hidden = true;
-      els.prodType.dispatchEvent(new Event("change"));
-      renderVisualsManager();
+      clearFormAlert();
+      syncProductTypeFields();
+      renderVisualManager();
     }
 
-    els.cancelProductEditBtn.addEventListener("click", () => { resetProductForm(); switchSection("products"); });
+    function loadProductIntoForm(product) {
+      dom.editingProductId.value = product.id;
+      dom.editingCreatedAt.value = String(product.createdAt || "");
+      dom.productFormHeading.textContent = `Edit Product: ${product.name}`;
+      dom.productName.value = product.name;
+      dom.productType.value = product.type;
+      dom.productDescription.value = product.description;
+      dom.productPrice.value = product.price || "";
+      dom.productKeywords.value = product.keywords || "";
+      dom.destinationUrl.value = product.destinationUrl || "";
+      dom.linkBehaviour.value = product.linkBehaviour || "external";
+      state.draftVisuals = product.visuals.map((v) => ({ type: v.type, url: v.url }));
+      clearFormAlert();
+      syncProductTypeFields();
+      renderVisualManager();
+      switchSection("create");
+    }
 
-    async function saveProduct(targetStatus) {
-      clearError();
-      const name = els.prodName.value.trim();
-      const description = els.prodDescription.value.trim();
-      const type = els.prodType.value === "link" ? "link" : "normal";
-      const price = els.prodPrice.value.trim();
-      const keywords = els.prodKeywords.value.trim();
-      const destinationUrl = sanitizeUrl(els.prodDestinationUrl.value);
-      const linkBehaviour = els.prodLinkBehaviour.value === "internal" ? "internal" : "external";
+    function collectProductPayload(targetStatus) {
+      const name = dom.productName.value.trim();
+      const description = dom.productDescription.value.trim();
+      const type = dom.productType.value === "link" ? "link" : "normal";
+      const price = dom.productPrice.value.trim();
+      const keywords = dom.productKeywords.value.trim();
+      const destinationUrl = dom.destinationUrl.value.trim();
+      const linkBehaviour = dom.linkBehaviour.value === "internal" ? "internal" : "external";
 
-      if (!name || !description) { showError("Product name and description are required."); return; }
-      if (type === "link" && !destinationUrl) { showError("A valid http:// or https:// destination URL is required for Link products."); return; }
+      if (!name || !description) {
+        return { error: "Product name and description are required." };
+      }
 
-      const visualsObj = {};
-      state.draftVisuals.forEach((v, idx) => {
-        const safe = sanitizeUrl(v.url);
-        if (safe) visualsObj[`visual_${idx}`] = { type: v.type === "video" ? "video" : "image", url: safe, position: idx };
-      });
+      if (type === "link") {
+        const safeUrl = sanitizeSafeUrl(destinationUrl);
+        if (!safeUrl) {
+          return { error: "Please provide a valid HTTP or HTTPS destination URL for link products." };
+        }
+      }
 
-      const now = Date.now();
-      const existing = state.products.find((p) => p.id === state.editingProductId);
-      const payload = {
+      for (const v of state.draftVisuals) {
+        if (v.url && !sanitizeSafeUrl(v.url)) {
+          return { error: `Invalid visual URL detected: ${v.url}` };
+        }
+      }
+
+      const visualsObj = visualsToObject(state.draftVisuals);
+      const existingId = dom.editingProductId.value.trim();
+      const productId = existingId || push(ref(database, PATHS.products)).key;
+      const existingCreatedAt = Number(dom.editingCreatedAt.value);
+
+      const record = {
         name,
         description,
         type,
+        visuals: visualsObj,
         price: type === "normal" ? price : "",
         keywords: type === "normal" ? keywords : "",
-        destinationUrl: type === "link" ? destinationUrl : "",
+        destinationUrl: type === "link" ? sanitizeSafeUrl(destinationUrl) : "",
         linkBehaviour: type === "link" ? linkBehaviour : "external",
-        visuals: visualsObj,
         status: targetStatus,
-        createdAt: existing ? existing.createdAt : now,
-        updatedAt: now
+        createdAt: existingCreatedAt > 0 ? existingCreatedAt : serverTimestamp(),
+        updatedAt: serverTimestamp()
       };
 
-      els.publishProductBtn.disabled = true;
-      els.saveDraftBtn.disabled = true;
+      return { productId, record };
+    }
+
+    async function saveProduct(targetStatus) {
+      clearFormAlert();
+      const built = collectProductPayload(targetStatus);
+      if (built.error) {
+        showFormAlert("error", built.error);
+        return;
+      }
+
+      dom.saveDraftBtn.disabled = true;
+      dom.publishProductBtn.disabled = true;
+
       try {
-        const targetRef = state.editingProductId ? ref(db, `products/${state.editingProductId}`) : push(ref(db, "products"));
-        await set(targetRef, payload);
-        showToast(targetStatus === "published" ? "Product published." : "Product saved as draft.");
-        resetProductForm();
-        switchSection("products");
-      } catch (err) {
-        showError(`Failed to save product: ${err.message}`);
+        const updates = {};
+        updates[`${PATHS.products}/${built.productId}`] = built.record;
+        if (targetStatus === "published") {
+          updates[`${PATHS.publicProducts}/${built.productId}`] = built.record;
+        } else {
+          updates[`${PATHS.publicProducts}/${built.productId}`] = null;
+        }
+
+        await update(ref(database), updates);
+        dom.editingProductId.value = built.productId;
+        showFormAlert(
+          "success",
+          targetStatus === "published"
+            ? "Product published and synchronized with USER.HTML."
+            : "Product saved as draft."
+        );
+      } catch {
+        showFormAlert("error", "Failed to save product to Firebase Realtime Database.");
       } finally {
-        els.publishProductBtn.disabled = false;
-        els.saveDraftBtn.disabled = false;
+        dom.saveDraftBtn.disabled = false;
+        dom.publishProductBtn.disabled = false;
       }
     }
 
-    els.productForm.addEventListener("submit", (e) => { e.preventDefault(); saveProduct("published"); });
-    els.saveDraftBtn.addEventListener("click", () => saveProduct("draft"));
+    function openPreviewModal(productLike) {
+      const visuals = normalizeVisuals(productLike.visuals);
+      const wrap = document.createElement("div");
+      wrap.className = "preview-card";
 
-    els.previewProductBtn.addEventListener("click", () => {
-      const name = els.prodName.value.trim() || "Preview Product";
-      const description = els.prodDescription.value.trim() || "No description.";
-      const type = els.prodType.value;
-      const price = els.prodPrice.value.trim();
-      const firstVisual = state.draftVisuals[0] ? parseMediaSource(state.draftVisuals[0].url, state.draftVisuals[0].type) : null;
-      const mediaHtml = firstVisual && firstVisual.valid
-        ? (firstVisual.isDrive || firstVisual.type === "video" ? `<iframe src="${firstVisual.previewUrl}" title="Preview"></iframe>` : `<img src="${firstVisual.previewUrl}" alt="Preview" />`)
-        : `<div style="color:var(--text-muted);font-size:0.88rem;">No visual preview</div>`;
+      if (visuals.length) {
+        const gal = document.createElement("div");
+        gal.className = "preview-gallery";
+        visuals.slice(0, 4).forEach((v) => {
+          const res = resolveMedia(v);
+          if (res.kind === "image") {
+            const img = document.createElement("img");
+            img.src = res.src;
+            img.alt = productLike.name;
+            gal.appendChild(img);
+          } else if (res.kind === "video") {
+            const vid = document.createElement("video");
+            vid.src = res.src;
+            vid.controls = true;
+            gal.appendChild(vid);
+          } else if (res.kind === "iframe") {
+            const ifr = document.createElement("iframe");
+            ifr.src = res.src;
+            gal.appendChild(ifr);
+          }
+        });
+        wrap.appendChild(gal);
+      }
 
-      els.previewModalBody.innerHTML = `
-        <div class="preview-card">
-          <div class="preview-media">${mediaHtml}</div>
-          <div style="padding:18px;">
-            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
-              <h4 style="margin:0;font-size:1.1rem;">${escapeHtml(name)}</h4>
-              ${type === "normal" && price ? `<span class="pill pill-type">${escapeHtml(price)}</span>` : ""}
-            </div>
-            <p style="color:var(--text-secondary);font-size:0.92rem;line-height:1.55;">${escapeHtml(description)}</p>
-            <button type="button" class="btn btn-primary" style="width:100%;" disabled>${type === "link" ? "CLICK NOW" : "PLACE ORDER NOW"}</button>
-          </div>
-        </div>`;
-      els.previewModal.classList.add("is-open");
-    });
+      const body = document.createElement("div");
+      body.className = "preview-body";
 
-    els.closePreviewModalBtn.addEventListener("click", () => els.previewModal.classList.remove("is-open"));
-    els.previewModal.addEventListener("click", (e) => { if (e.target === els.previewModal) els.previewModal.classList.remove("is-open"); });
+      const title = document.createElement("h3");
+      title.style.margin = "0 0 8px";
+      title.textContent = productLike.name || "Untitled Product";
+
+      const desc = document.createElement("p");
+      desc.style.cssText = "margin:0 0 14px;color:var(--text-secondary);white-space:pre-line;";
+      desc.textContent = productLike.description || "";
+
+      body.appendChild(title);
+      if (productLike.type === "normal" && productLike.price) {
+        const price = document.createElement("div");
+        price.style.cssText = "font-weight:700;margin-bottom:12px;";
+        price.textContent = productLike.price;
+        body.appendChild(price);
+      }
+      body.appendChild(desc);
+
+      const cta = document.createElement("button");
+      cta.type = "button";
+      cta.className = "btn btn-primary btn-block";
+      cta.textContent = productLike.type === "link" ? "CLICK NOW" : "PLACE ORDER NOW";
+      body.appendChild(cta);
+
+      wrap.appendChild(body);
+      dom.previewModalBody.innerHTML = "";
+      dom.previewModalBody.appendChild(wrap);
+      dom.previewModal.classList.add("open");
+    }
+
+    // =========================================================================
+    // MANAGE PRODUCTS TABLE
+    // =========================================================================
 
     function renderProductsTable() {
-      const q = els.prodSearchInput.value.trim().toLowerCase();
-      const typeFilter = els.prodTypeFilter.value;
-      const statusFilter = els.prodStatusFilter.value;
-      const sort = els.prodSortSelect.value;
+      const q = dom.productSearchInput.value.trim().toLowerCase();
+      const typeFilter = dom.productTypeFilter.value;
+      const statusFilter = dom.productStatusFilter.value;
+      const sort = dom.productSortSelect.value;
 
-      const list = state.products
-        .filter((p) => (typeFilter === "all" || p.type === typeFilter) && (statusFilter === "all" || p.status === statusFilter) && (!q || `${p.name} ${p.description} ${p.keywords}`.toLowerCase().includes(q)))
-        .sort((a, b) => sort === "oldest" ? a.createdAt - b.createdAt : b.createdAt - a.createdAt);
+      let list = state.products.filter((p) => {
+        if (typeFilter !== "all" && p.type !== typeFilter) return false;
+        if (statusFilter !== "all" && p.status !== statusFilter) return false;
+        if (q) {
+          const hay = `${p.name} ${p.description} ${p.keywords}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
 
+      list.sort((a, b) => sort === "oldest" ? a.createdAt - b.createdAt : b.createdAt - a.createdAt);
+
+      dom.productsTableBody.innerHTML = "";
       if (!list.length) {
-        els.productsTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px;">No products match the current filters.</td></tr>`;
+        dom.productsTableBody.innerHTML = '<tr><td colspan="7" class="empty-state">No products match your filters.</td></tr>';
         return;
       }
 
-      els.productsTableBody.innerHTML = list.map((p) => {
-        const first = p.visuals[0] ? parseMediaSource(p.visuals[0].url, p.visuals[0].type) : null;
-        const thumb = first && first.valid && first.type === "image"
-          ? `<img src="${first.previewUrl}" class="thumb-sm" alt="" />`
-          : `<div class="thumb-sm" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--text-muted);">${first?.type === "video" ? "VID" : "—"}</div>`;
-        return `
-          <tr>
-            <td>${thumb}</td>
-            <td><strong>${escapeHtml(p.name)}</strong></td>
-            <td><span class="pill pill-type">${p.type === "link" ? "Link" : "Normal"}</span></td>
-            <td><span class="pill ${p.status === "published" ? "pill-published" : "pill-draft"}">${p.status}</span></td>
-            <td style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(formatDate(p.createdAt))}</td>
-            <td style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(formatDate(p.updatedAt))}</td>
-            <td>
-              <div class="row-actions">
-                <button type="button" class="btn btn-secondary btn-sm" data-edit="${p.id}">Edit</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-toggle-status="${p.id}">${p.status === "published" ? "Unpublish" : "Publish"}</button>
-                <button type="button" class="btn btn-danger btn-sm" data-delete-product="${p.id}">Delete</button>
-              </div>
-            </td>
-          </tr>`;
-      }).join("");
+      list.forEach((p) => {
+        const tr = document.createElement("tr");
 
-      els.productsTableBody.querySelectorAll("[data-edit]").forEach((btn) => btn.addEventListener("click", () => {
-        const p = state.products.find((item) => item.id === btn.dataset.edit);
-        if (!p) return;
-        state.editingProductId = p.id;
-        state.draftVisuals = p.visuals.map((v) => ({ type: v.type, url: v.url }));
-        els.prodName.value = p.name; els.prodType.value = p.type; els.prodDescription.value = p.description;
-        els.prodPrice.value = p.price; els.prodKeywords.value = p.keywords; els.prodDestinationUrl.value = p.destinationUrl;
-        els.prodLinkBehaviour.value = p.linkBehaviour; els.productFormHeading.textContent = "Edit Product";
-        els.editingProductBadge.hidden = false; els.prodType.dispatchEvent(new Event("change"));
-        renderVisualsManager(); switchSection("create");
-      }));
+        const tdThumb = document.createElement("td");
+        const firstVis = p.visuals[0];
+        if (firstVis) {
+          const res = resolveMedia(firstVis);
+          if (res.kind === "image") {
+            const img = document.createElement("img");
+            img.className = "table-thumb";
+            img.src = res.src;
+            img.alt = p.name;
+            tdThumb.appendChild(img);
+          } else {
+            tdThumb.textContent = firstVis.type.toUpperCase();
+          }
+        } else {
+          tdThumb.textContent = "—";
+        }
 
-      els.productsTableBody.querySelectorAll("[data-toggle-status]").forEach((btn) => btn.addEventListener("click", async () => {
-        const p = state.products.find((item) => item.id === btn.dataset.toggleStatus);
-        if (!p) return;
-        const nextStatus = p.status === "published" ? "draft" : "published";
-        await update(ref(db, `products/${p.id}`), { status: nextStatus, updatedAt: Date.now() });
-        showToast(`Product ${nextStatus === "published" ? "published" : "unpublished"}.`);
-      }));
+        const tdName = document.createElement("td");
+        tdName.innerHTML = `<strong></strong>`;
+        tdName.querySelector("strong").textContent = p.name;
 
-      els.productsTableBody.querySelectorAll("[data-delete-product]").forEach((btn) => btn.addEventListener("click", async () => {
-        if (!confirm("Delete this product? Historical customer orders will be preserved.")) return;
-        await remove(ref(db, `products/${btn.dataset.deleteProduct}`));
-        showToast("Product deleted.");
-      }));
+        const tdType = document.createElement("td");
+        tdType.textContent = p.type === "link" ? "Link" : "Normal";
+
+        const tdStatus = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `status-pill ${p.status}`;
+        pill.textContent = p.status;
+        tdStatus.appendChild(pill);
+
+        const tdCreated = document.createElement("td");
+        tdCreated.textContent = formatDate(p.createdAt);
+
+        const tdUpdated = document.createElement("td");
+        tdUpdated.textContent = formatDate(p.updatedAt);
+
+        const tdActions = document.createElement("td");
+        const grp = document.createElement("div");
+        grp.className = "action-group";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-sm btn-secondary";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => loadProductIntoForm(p));
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn btn-sm btn-secondary";
+        prevBtn.textContent = "Preview";
+        prevBtn.addEventListener("click", () => openPreviewModal(p));
+
+        const pubBtn = document.createElement("button");
+        pubBtn.type = "button";
+        pubBtn.className = "btn btn-sm btn-primary";
+        pubBtn.textContent = p.status === "published" ? "Unpublish" : "Publish";
+        pubBtn.addEventListener("click", async () => {
+          try {
+            if (p.status === "published") {
+              await update(ref(database), {
+                [`${PATHS.products}/${p.id}/status`]: "draft",
+                [`${PATHS.products}/${p.id}/updatedAt`]: serverTimestamp(),
+                [`${PATHS.publicProducts}/${p.id}`]: null
+              });
+              showGlobalAlert("success", `Unpublished "${p.name}".`);
+            } else {
+              const snap = await get(ref(database, `${PATHS.products}/${p.id}`));
+              const master = snap.val();
+              if (!master) return;
+              const publishedCopy = { ...master, status: "published", updatedAt: serverTimestamp() };
+              await update(ref(database), {
+                [`${PATHS.products}/${p.id}/status`]: "published",
+                [`${PATHS.products}/${p.id}/updatedAt`]: serverTimestamp(),
+                [`${PATHS.publicProducts}/${p.id}`]: publishedCopy
+              });
+              showGlobalAlert("success", `Published "${p.name}".`);
+            }
+          } catch {
+            showGlobalAlert("error", "Failed to update publication status.");
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-sm btn-danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          openConfirmModal(
+            "Delete Product",
+            `Delete "${p.name}" from master and public catalogues? Existing customer orders will be preserved.`,
+            async () => {
+              try {
+                await update(ref(database), {
+                  [`${PATHS.products}/${p.id}`]: null,
+                  [`${PATHS.publicProducts}/${p.id}`]: null
+                });
+                showGlobalAlert("success", `Deleted "${p.name}".`);
+              } catch {
+                showGlobalAlert("error", "Failed to delete product.");
+              }
+            }
+          );
+        });
+
+        grp.appendChild(editBtn);
+        grp.appendChild(prevBtn);
+        grp.appendChild(pubBtn);
+        grp.appendChild(delBtn);
+        tdActions.appendChild(grp);
+
+        tr.appendChild(tdThumb);
+        tr.appendChild(tdName);
+        tr.appendChild(tdType);
+        tr.appendChild(tdStatus);
+        tr.appendChild(tdCreated);
+        tr.appendChild(tdUpdated);
+        tr.appendChild(tdActions);
+        dom.productsTableBody.appendChild(tr);
+      });
     }
 
-    [els.prodSearchInput, els.prodTypeFilter, els.prodStatusFilter, els.prodSortSelect].forEach((el) => {
-      el.addEventListener("input", renderProductsTable);
-      el.addEventListener("change", renderProductsTable);
-    });
+    // =========================================================================
+    // ORDERS & ORDER DETAILS
+    // =========================================================================
+
+    function filterOrders(searchVal, statusVal, sortVal, incomingOnly) {
+      const q = searchVal.trim().toLowerCase();
+      let list = state.orders.filter((o) => {
+        if (incomingOnly && o.status === "Completed") return false;
+        if (statusVal !== "all" && o.status !== statusVal) return false;
+        if (q) {
+          const hay = `${o.id} ${o.productName} ${o.customer?.businessName || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      list.sort((a, b) => sortVal === "oldest" ? a.createdAt - b.createdAt : b.createdAt - a.createdAt);
+      return list;
+    }
+
+    function renderOrderTable(tbody, paginationEl, list, page, onPageChange) {
+      const totalPages = Math.max(1, Math.ceil(list.length / ORDERS_PAGE_SIZE));
+      const safePage = Math.min(page, totalPages);
+      const slice = list.slice((safePage - 1) * ORDERS_PAGE_SIZE, safePage * ORDERS_PAGE_SIZE);
+
+      tbody.innerHTML = "";
+      if (!slice.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No orders found.</td></tr>';
+      } else {
+        slice.forEach((o) => {
+          const tr = document.createElement("tr");
+          const notif = state.notifications.find((n) => n.orderId === o.id);
+          const isUnread = notif && !notif.read;
+
+          const tdId = document.createElement("td");
+          tdId.textContent = o.id;
+
+          const tdProd = document.createElement("td");
+          tdProd.textContent = o.productName;
+
+          const tdBiz = document.createElement("td");
+          tdBiz.textContent = o.customer?.businessName || "—";
+          if (isUnread) {
+            const dot = document.createElement("span");
+            dot.className = "status-pill Processing";
+            dot.style.marginLeft = "6px";
+            dot.textContent = "New";
+            tdBiz.appendChild(dot);
+          }
+
+          const tdQty = document.createElement("td");
+          tdQty.textContent = String(o.customer?.quantity ?? "—");
+
+          const tdDate = document.createElement("td");
+          tdDate.textContent = formatDate(o.createdAt);
+
+          const tdStatus = document.createElement("td");
+          const pill = document.createElement("span");
+          pill.className = `status-pill ${o.status}`;
+          pill.textContent = o.status;
+          tdStatus.appendChild(pill);
+
+          const tdAct = document.createElement("td");
+          const viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "btn btn-sm btn-secondary";
+          viewBtn.textContent = "View Details";
+          viewBtn.addEventListener("click", () => openOrderModal(o.id));
+          tdAct.appendChild(viewBtn);
+
+          tr.appendChild(tdId);
+          tr.appendChild(tdProd);
+          tr.appendChild(tdBiz);
+          tr.appendChild(tdQty);
+          tr.appendChild(tdDate);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdAct);
+          tbody.appendChild(tr);
+        });
+      }
+
+      paginationEl.innerHTML = "";
+      const info = document.createElement("span");
+      info.textContent = `Page ${safePage} of ${totalPages} (${list.length} orders)`;
+      const btns = document.createElement("div");
+      btns.className = "action-group";
+      const prev = document.createElement("button");
+      prev.type = "button";
+      prev.className = "btn btn-sm btn-secondary";
+      prev.textContent = "Previous";
+      prev.disabled = safePage <= 1;
+      prev.addEventListener("click", () => onPageChange(safePage - 1));
+      const next = document.createElement("button");
+      next.type = "button";
+      next.className = "btn btn-sm btn-secondary";
+      next.textContent = "Next";
+      next.disabled = safePage >= totalPages;
+      next.addEventListener("click", () => onPageChange(safePage + 1));
+      btns.appendChild(prev);
+      btns.appendChild(next);
+      paginationEl.appendChild(info);
+      paginationEl.appendChild(btns);
+    }
 
     function renderOrdersTables() {
-      const unreadOrderIds = new Set(state.notifications.filter((n) => !n.read).map((n) => n.orderId));
-      els.navIncomingBadge.textContent = unreadOrderIds.size;
-      els.navIncomingBadge.style.display = unreadOrderIds.size ? "inline-flex" : "none";
+      const incomingList = filterOrders(
+        dom.incomingSearchInput.value,
+        dom.incomingStatusFilter.value,
+        dom.incomingSortSelect.value,
+        true
+      );
+      renderOrderTable(dom.incomingOrdersBody, dom.incomingPagination, incomingList, state.incomingPage, (p) => {
+        state.incomingPage = p;
+        renderOrdersTables();
+      });
 
-      renderSingleOrderTable(els.incomingOrdersBody, state.orders.filter((o) => o.status === "Pending" || o.status === "Processing"), els.incomingSearch.value, els.incomingStatusFilter.value, els.incomingSort.value, unreadOrderIds);
-      renderSingleOrderTable(els.historyOrdersBody, state.orders, els.historySearch.value, els.historyStatusFilter.value, els.historySort.value, unreadOrderIds);
+      const historyList = filterOrders(
+        dom.historySearchInput.value,
+        dom.historyStatusFilter.value,
+        dom.historySortSelect.value,
+        false
+      );
+      renderOrderTable(dom.historyOrdersBody, dom.historyPagination, historyList, state.historyPage, (p) => {
+        state.historyPage = p;
+        renderOrdersTables();
+      });
     }
 
-    function renderSingleOrderTable(tbody, sourceOrders, searchRaw, statusFilter, sort, unreadOrderIds) {
-      const q = (searchRaw || "").trim().toLowerCase();
-      const list = sourceOrders
-        .filter((o) => (statusFilter === "all" || o.status === statusFilter) && (!q || `${o.id} ${o.productName} ${o.customer?.businessName || ""}`.toLowerCase().includes(q)))
-        .sort((a, b) => sort === "oldest" ? a.createdAt - b.createdAt : b.createdAt - a.createdAt);
-
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:28px;">No orders found.</td></tr>`;
-        return;
+    async function updateOrderStatus(orderId, newStatus) {
+      if (!VALID_ORDER_STATUSES.includes(newStatus)) return;
+      try {
+        await update(ref(database, `${PATHS.orders}/${orderId}`), { status: newStatus });
+        showGlobalAlert("success", `Order ${orderId} marked as ${newStatus}.`);
+      } catch {
+        showGlobalAlert("error", "Failed to update order status.");
       }
-
-      tbody.innerHTML = list.map((o) => `
-        <tr class="${unreadOrderIds.has(o.id) ? "is-new-order" : ""}">
-          <td style="font-family:monospace;font-size:0.8rem;">${escapeHtml(o.id)}</td>
-          <td><strong>${escapeHtml(o.productName)}</strong></td>
-          <td>${escapeHtml(o.customer?.businessName || "—")}</td>
-          <td>${escapeHtml(String(o.customer?.quantity ?? "—"))}</td>
-          <td style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(formatDate(o.createdAt))}</td>
-          <td><span class="pill pill-${escapeHtml(o.status.toLowerCase())}">${escapeHtml(o.status)}</span></td>
-          <td><div class="row-actions"><button type="button" class="btn btn-secondary btn-sm" data-view-order="${o.id}">View Details</button><button type="button" class="btn btn-danger btn-sm" data-delete-order="${o.id}">Delete</button></div></td>
-        </tr>`).join("");
-
-      tbody.querySelectorAll("[data-view-order]").forEach((btn) => btn.addEventListener("click", () => openOrderModal(btn.dataset.viewOrder)));
-      tbody.querySelectorAll("[data-delete-order]").forEach((btn) => btn.addEventListener("click", async () => {
-        if (!confirm("Permanently delete this order record?")) return;
-        await remove(ref(db, `orders/${btn.dataset.deleteOrder}`));
-        showToast("Order deleted.");
-      }));
     }
-
-    [els.incomingSearch, els.incomingStatusFilter, els.incomingSort, els.historySearch, els.historyStatusFilter, els.historySort].forEach((el) => {
-      el.addEventListener("input", renderOrdersTables);
-      el.addEventListener("change", renderOrdersTables);
-    });
 
     function openOrderModal(orderId) {
       const order = state.orders.find((o) => o.id === orderId);
       if (!order) return;
+
+      // Mark corresponding notification as read
+      update(ref(database, `${PATHS.adminNotifications}/${order.id}`), { read: true }).catch(() => {});
+
       const c = order.customer || {};
+      const snap = order.productSnapshot || {};
+      dom.orderModalTitle.textContent = `Order ${order.id}`;
 
-      els.orderModalBody.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
-          <button type="button" class="btn btn-secondary btn-sm" data-copy="${escapeAttr(order.id)}">Copy Order ID</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy="${escapeAttr(c.email || "")}">Copy Email</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy="${escapeAttr(c.contact || "")}">Copy Phone</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy="${escapeAttr(c.businessAddress || "")}">Copy Address</button>
-          <button type="button" class="btn btn-primary btn-sm" id="copyFullOrderBtn">Copy Full Order</button>
-        </div>
-        <div class="detail-grid">
-          <div class="detail-box"><div class="detail-key">Order ID</div><div class="detail-val">${escapeHtml(order.id)}</div></div>
-          <div class="detail-box"><div class="detail-key">Product ID</div><div class="detail-val">${escapeHtml(order.productId || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Product</div><div class="detail-val">${escapeHtml(order.productName)}</div></div>
-          <div class="detail-box"><div class="detail-key">Submitted</div><div class="detail-val">${escapeHtml(formatDate(order.createdAt))}</div></div>
-          <div class="detail-box"><div class="detail-key">Business Name</div><div class="detail-val">${escapeHtml(c.businessName || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Contact Number</div><div class="detail-val">${escapeHtml(c.contact || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Email</div><div class="detail-val">${escapeHtml(c.email || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Website</div><div class="detail-val">${escapeHtml(c.website || "—")}</div></div>
-          <div class="detail-box full"><div class="detail-key">Business Address</div><div class="detail-val">${escapeHtml(c.businessAddress || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Services / Products</div><div class="detail-val">${escapeHtml(c.services || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Quantity</div><div class="detail-val">${escapeHtml(String(c.quantity ?? "—"))}</div></div>
-          <div class="detail-box full"><div class="detail-key">Specifications</div><div class="detail-val">${escapeHtml(c.specifications || "—")}</div></div>
-          <div class="detail-box full"><div class="detail-key">Design Theme</div><div class="detail-val">${escapeHtml(c.designTheme || "—")}</div></div>
-          <div class="detail-box full"><div class="detail-key">Business Description</div><div class="detail-val">${escapeHtml(c.businessDescription || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Delivery Location</div><div class="detail-val">${escapeHtml(c.deliveryLocation || "—")}</div></div>
-          <div class="detail-box"><div class="detail-key">Delivery Contact</div><div class="detail-val">${escapeHtml(c.deliveryContact || "—")}</div></div>
-        </div>
-        <div class="form-group">
-          <label for="orderStatusSelect" class="form-label">Update Order Status</label>
-          <div style="display:flex;gap:10px;">
-            <select id="orderStatusSelect" class="form-control" style="max-width:220px;">
-              <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
-              <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
-              <option value="Completed" ${order.status === "Completed" ? "selected" : ""}>Completed</option>
-              <option value="Rejected" ${order.status === "Rejected" ? "selected" : ""}>Rejected</option>
-            </select>
-            <button type="button" id="saveOrderStatusBtn" class="btn btn-primary">Update Status</button>
-          </div>
-        </div>`;
+      const rows = [
+        ["Order ID", order.id],
+        ["Status", order.status],
+        ["Submitted", formatDate(order.createdAt)],
+        ["Product ID", order.productId || "—"],
+        ["Product Name", order.productName || "—"],
+        ["Product Snapshot Description", snap.description || "—"],
+        ["Business Name", c.businessName || "—"],
+        ["Business Address", c.businessAddress || "—"],
+        ["Services / Products", c.services || "—"],
+        ["Specifications", c.specifications || "—"],
+        ["Quantity", String(c.quantity ?? "—")],
+        ["Design Theme", c.designTheme || "—"],
+        ["Business Description", c.businessDescription || "—"],
+        ["Contact Number", c.contact || "—"],
+        ["Email", c.email || "—"],
+        ["Website", c.website || "—"],
+        ["Delivery Location", c.deliveryLocation || "—"],
+        ["Delivery Contact", c.deliveryContact || "—"],
+        ["Additional Instructions", c.additionalInstructions || "—"]
+      ];
 
-      els.orderModalBody.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => { await navigator.clipboard.writeText(btn.dataset.copy || ""); showToast("Copied to clipboard."); }));
-      document.getElementById("copyFullOrderBtn").addEventListener("click", async () => { await navigator.clipboard.writeText(JSON.stringify(order, null, 2)); showToast("Full order details copied."); });
-      document.getElementById("saveOrderStatusBtn").addEventListener("click", async () => {
-        const nextStatus = document.getElementById("orderStatusSelect").value;
-        await update(ref(db, `orders/${order.id}`), { status: nextStatus, updatedAt: serverTimestamp() });
-        showToast(`Order status updated to ${nextStatus}.`);
+      const grid = document.createElement("div");
+      grid.className = "detail-grid";
+      rows.forEach(([label, val]) => {
+        const div = document.createElement("div");
+        div.className = "detail-item";
+        const l = document.createElement("div");
+        l.className = "detail-label";
+        l.textContent = label;
+        const v = document.createElement("div");
+        v.className = "detail-value";
+        v.textContent = val;
+        div.appendChild(l);
+        div.appendChild(v);
+        grid.appendChild(div);
       });
 
-      els.orderModal.classList.add("is-open");
+      const copyRow = document.createElement("div");
+      copyRow.className = "action-group";
+      copyRow.style.marginTop = "8px";
+
+      const copyItems = [
+        ["Copy Order ID", order.id],
+        ["Copy Email", c.email || ""],
+        ["Copy Phone", c.contact || ""],
+        ["Copy Business Address", c.businessAddress || ""],
+        ["Copy Delivery Address", c.deliveryLocation || ""],
+        ["Copy All Details", rows.map(([k, v]) => `${k}: ${v}`).join("\n")]
+      ];
+      copyItems.forEach(([label, text]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm btn-secondary";
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(text).then(() => showGlobalAlert("success", `${label} copied.`));
+        });
+        copyRow.appendChild(btn);
+      });
+
+      dom.orderModalBody.innerHTML = "";
+      dom.orderModalBody.appendChild(grid);
+      dom.orderModalBody.appendChild(copyRow);
+
+      dom.orderModalFooter.innerHTML = "";
+      const statusSel = document.createElement("select");
+      statusSel.className = "form-control";
+      statusSel.style.maxWidth = "180px";
+      VALID_ORDER_STATUSES.forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = st;
+        if (st === order.status) opt.selected = true;
+        statusSel.appendChild(opt);
+      });
+
+      const saveStatusBtn = document.createElement("button");
+      saveStatusBtn.type = "button";
+      saveStatusBtn.className = "btn btn-sm btn-primary";
+      saveStatusBtn.textContent = "Update Status";
+      saveStatusBtn.addEventListener("click", () => updateOrderStatus(order.id, statusSel.value));
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-sm btn-danger";
+      delBtn.textContent = "Delete Order";
+      delBtn.addEventListener("click", () => {
+        openConfirmModal(
+          "Delete Order",
+          `Permanently delete order ${order.id}? This cannot be undone.`,
+          async () => {
+            try {
+              await remove(ref(database, `${PATHS.orders}/${order.id}`));
+              dom.orderModal.classList.remove("open");
+              showGlobalAlert("success", `Order ${order.id} deleted.`);
+            } catch {
+              showGlobalAlert("error", "Failed to delete order.");
+            }
+          }
+        );
+      });
+
+      dom.orderModalFooter.appendChild(statusSel);
+      dom.orderModalFooter.appendChild(saveStatusBtn);
+      dom.orderModalFooter.appendChild(delBtn);
+      dom.orderModal.classList.add("open");
     }
 
-    els.closeOrderModalBtn.addEventListener("click", () => els.orderModal.classList.remove("is-open"));
-    els.orderModal.addEventListener("click", (e) => { if (e.target === els.orderModal) els.orderModal.classList.remove("is-open"); });
-
-    els.notifBellBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = !els.notifDropdown.classList.contains("is-open");
-      els.notifDropdown.classList.toggle("is-open", open);
-      els.notifBellBtn.setAttribute("aria-expanded", String(open));
-    });
-    document.addEventListener("click", () => els.notifDropdown.classList.remove("is-open"));
-    els.notifDropdown.addEventListener("click", (e) => e.stopPropagation());
+    // =========================================================================
+    // NOTIFICATIONS
+    // =========================================================================
 
     function renderNotifications() {
-      const unread = state.notifications.filter((n) => !n.read).length;
-      els.notifBadge.textContent = unread; els.notifBadge.classList.toggle("visible", unread > 0);
-      els.navNotifBadge.textContent = unread; els.navNotifBadge.style.display = unread ? "inline-flex" : "none";
+      const unreadCount = state.notifications.filter((n) => !n.read).length;
+      dom.bellCount.textContent = String(unreadCount);
+      dom.bellCount.classList.toggle("visible", unreadCount > 0);
+      dom.sidebarUnreadBadge.textContent = String(unreadCount);
+      renderOverview();
 
-      if (!state.notifications.length) {
-        els.notifDropdownList.innerHTML = `<div class="notif-item" style="color:var(--text-muted);">No notifications yet.</div>`;
-        els.notificationsPageList.innerHTML = `<div class="activity-item" style="color:var(--text-muted);">No notifications yet.</div>`;
-        renderOverview(); return;
+      // Popover
+      dom.notifPopoverList.innerHTML = "";
+      const top = state.notifications.slice(0, 8);
+      if (!top.length) {
+        dom.notifPopoverList.innerHTML = '<div class="empty-state">No notifications yet.</div>';
+      } else {
+        top.forEach((n) => {
+          const row = document.createElement("div");
+          row.className = `notif-row ${n.read ? "" : "unread"}`;
+          row.innerHTML = `<div style="font-weight:700;font-size:0.86rem;"></div><div style="font-size:0.8rem;color:var(--text-secondary);"></div><div style="font-size:0.74rem;color:var(--text-muted);"></div>`;
+          row.children[0].textContent = `${n.productName} — ${n.businessName || "Customer"}`;
+          row.children[1].textContent = n.message;
+          row.children[2].textContent = formatDate(n.createdAt);
+          row.addEventListener("click", () => {
+            dom.notifPopover.classList.remove("open");
+            openOrderModal(n.orderId);
+          });
+          dom.notifPopoverList.appendChild(row);
+        });
       }
 
-      const html = state.notifications.map((n) => `
-        <div class="notif-item ${n.read ? "" : "is-unread"}">
-          <div class="notif-item-title">New order: ${escapeHtml(n.productName || "Product")}</div>
-          <div class="notif-item-meta">${escapeHtml(n.businessName || "Customer")} • ${escapeHtml(formatDate(n.createdAt))}</div>
-          <div class="notif-item-actions">
-            <button type="button" class="link-btn" data-open-order="${escapeAttr(n.orderId || "")}" data-notif-id="${escapeAttr(n.id)}">View Order</button>
-            ${!n.read ? `<button type="button" class="link-btn" data-mark-read="${escapeAttr(n.id)}">Mark Read</button>` : ""}
-          </div>
-        </div>`).join("");
+      // Notifications Section Table
+      const filter = dom.notifFilterSelect.value;
+      const list = state.notifications.filter((n) => {
+        if (filter === "unread") return !n.read;
+        if (filter === "read") return n.read;
+        return true;
+      });
 
-      els.notifDropdownList.innerHTML = html;
-      els.notificationsPageList.innerHTML = html;
+      dom.notificationsTableBody.innerHTML = "";
+      if (!list.length) {
+        dom.notificationsTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">No notifications in this view.</td></tr>';
+        return;
+      }
 
-      document.querySelectorAll("[data-mark-read]").forEach((btn) => btn.addEventListener("click", async () => { await update(ref(db, `adminNotifications/${btn.dataset.markRead}`), { read: true }); }));
-      document.querySelectorAll("[data-open-order]").forEach((btn) => btn.addEventListener("click", async () => {
-        if (btn.dataset.notifId) await update(ref(db, `adminNotifications/${btn.dataset.notifId}`), { read: true });
-        els.notifDropdown.classList.remove("is-open");
-        switchSection("incoming");
-        if (btn.dataset.openOrder) openOrderModal(btn.dataset.openOrder);
-      }));
-      renderOverview();
+      list.forEach((n) => {
+        const tr = document.createElement("tr");
+        const tdState = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `status-pill ${n.read ? "Completed" : "Processing"}`;
+        pill.textContent = n.read ? "Read" : "Unread";
+        tdState.appendChild(pill);
+
+        const tdMsg = document.createElement("td");
+        tdMsg.textContent = n.message;
+
+        const tdProd = document.createElement("td");
+        tdProd.textContent = n.productName;
+
+        const tdBiz = document.createElement("td");
+        tdBiz.textContent = n.businessName || "—";
+
+        const tdTime = document.createElement("td");
+        tdTime.textContent = formatDate(n.createdAt);
+
+        const tdAct = document.createElement("td");
+        const grp = document.createElement("div");
+        grp.className = "action-group";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn btn-sm btn-secondary";
+        openBtn.textContent = "Open Order";
+        openBtn.addEventListener("click", () => openOrderModal(n.orderId));
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn btn-sm btn-secondary";
+        toggleBtn.textContent = n.read ? "Mark Unread" : "Mark Read";
+        toggleBtn.addEventListener("click", () => {
+          update(ref(database, `${PATHS.adminNotifications}/${n.id}`), { read: !n.read }).catch(() => {});
+        });
+
+        grp.appendChild(openBtn);
+        grp.appendChild(toggleBtn);
+        tdAct.appendChild(grp);
+
+        tr.appendChild(tdState);
+        tr.appendChild(tdMsg);
+        tr.appendChild(tdProd);
+        tr.appendChild(tdBiz);
+        tr.appendChild(tdTime);
+        tr.appendChild(tdAct);
+        dom.notificationsTableBody.appendChild(tr);
+      });
     }
 
     async function markAllNotificationsRead() {
       const updates = {};
-      state.notifications.forEach((n) => { if (!n.read) updates[`adminNotifications/${n.id}/read`] = true; });
-      if (Object.keys(updates).length) { await update(ref(db), updates); showToast("All notifications marked as read."); }
+      state.notifications.forEach((n) => {
+        if (!n.read) updates[`${PATHS.adminNotifications}/${n.id}/read`] = true;
+      });
+      if (!Object.keys(updates).length) return;
+      try {
+        await update(ref(database), updates);
+        showGlobalAlert("success", "All notifications marked as read.");
+      } catch {
+        showGlobalAlert("error", "Failed to update notifications.");
+      }
     }
 
-    els.dropdownMarkAllBtn.addEventListener("click", markAllNotificationsRead);
-    els.markAllReadBtn.addEventListener("click", markAllNotificationsRead);
-    els.clearNotificationsBtn.addEventListener("click", async () => { if (!confirm("Clear all notification history?")) return; await remove(ref(db, "adminNotifications")); showToast("Notifications cleared."); });
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
 
-    els.soundToggleInput.addEventListener("change", () => {
-      state.soundEnabled = els.soundToggleInput.checked;
-      localStorage.setItem("admin_notif_sound", String(state.soundEnabled));
+    dom.loginForm.addEventListener("submit", handleLoginSubmit);
+    dom.togglePasswordBtn.addEventListener("click", () => {
+      const isPwd = dom.loginPassword.type === "password";
+      dom.loginPassword.type = isPwd ? "text" : "password";
+      dom.togglePasswordBtn.textContent = isPwd ? "Hide" : "Show";
     });
 
-    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-    function escapeAttr(str) { return escapeHtml(str); }
+    dom.mobileMenuBtn.addEventListener("click", () => {
+      dom.sidebar.classList.toggle("open");
+      dom.drawerBackdrop.classList.toggle("open");
+    });
+    dom.drawerBackdrop.addEventListener("click", closeMobileDrawer);
+    dom.sidebarLogoutBtn.addEventListener("click", handleLogout);
 
-    renderVisualsManager();
-    startRealtimeListeners();
+    document.querySelectorAll(".nav-item[data-section]").forEach((btn) => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.section));
+    });
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.goto));
+    });
+
+    dom.bellBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dom.notifPopover.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!dom.notifPopover.contains(e.target) && e.target !== dom.bellBtn) {
+        dom.notifPopover.classList.remove("open");
+      }
+    });
+    dom.popoverMarkAllBtn.addEventListener("click", markAllNotificationsRead);
+    dom.markAllReadBtn.addEventListener("click", markAllNotificationsRead);
+    dom.clearNotificationsBtn.addEventListener("click", () => {
+      openConfirmModal(
+        "Clear Notifications",
+        "Remove all persistent notification records? Customer orders will not be affected.",
+        async () => {
+          try {
+            await remove(ref(database, PATHS.adminNotifications));
+            showGlobalAlert("success", "Notifications cleared.");
+          } catch {
+            showGlobalAlert("error", "Failed to clear notifications.");
+          }
+        }
+      );
+    });
+
+    dom.productType.addEventListener("change", syncProductTypeFields);
+    dom.addImageVisualBtn.addEventListener("click", () => addVisualSlot("image", ""));
+    dom.addVideoVisualBtn.addEventListener("click", () => addVisualSlot("video", ""));
+    dom.resetProductFormBtn.addEventListener("click", resetProductForm);
+    dom.saveDraftBtn.addEventListener("click", () => saveProduct("draft"));
+    dom.productForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveProduct("published");
+    });
+
+    dom.previewProductBtn.addEventListener("click", () => {
+      openPreviewModal({
+        name: dom.productName.value.trim(),
+        description: dom.productDescription.value.trim(),
+        type: dom.productType.value,
+        price: dom.productPrice.value.trim(),
+        visuals: visualsToObject(state.draftVisuals)
+      });
+    });
+
+    [dom.productSearchInput, dom.productTypeFilter, dom.productStatusFilter, dom.productSortSelect].forEach((el) => {
+      el.addEventListener("input", renderProductsTable);
+      el.addEventListener("change", renderProductsTable);
+    });
+
+    [dom.incomingSearchInput, dom.incomingStatusFilter, dom.incomingSortSelect].forEach((el) => {
+      el.addEventListener("input", () => { state.incomingPage = 1; renderOrdersTables(); });
+      el.addEventListener("change", () => { state.incomingPage = 1; renderOrdersTables(); });
+    });
+
+    [dom.historySearchInput, dom.historyStatusFilter, dom.historySortSelect].forEach((el) => {
+      el.addEventListener("input", () => { state.historyPage = 1; renderOrdersTables(); });
+      el.addEventListener("change", () => { state.historyPage = 1; renderOrdersTables(); });
+    });
+
+    dom.notifFilterSelect.addEventListener("change", renderNotifications);
+
+    dom.soundPrefCheckbox.addEventListener("change", () => {
+      state.soundEnabled = dom.soundPrefCheckbox.checked;
+    });
+
+    dom.closePreviewModalBtn.addEventListener("click", () => dom.previewModal.classList.remove("open"));
+    dom.closeOrderModalBtn.addEventListener("click", () => dom.orderModal.classList.remove("open"));
+    dom.confirmCancelBtn.addEventListener("click", closeConfirmModal);
+    dom.confirmProceedBtn.addEventListener("click", async () => {
+      const fn = state.confirmCallback;
+      closeConfirmModal();
+      if (typeof fn === "function") await fn();
+    });
+
+    syncProductTypeFields();
+    renderVisualManager();
   </script>
-
 </body>
 </html>
