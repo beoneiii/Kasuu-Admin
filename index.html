@@ -927,6 +927,10 @@
         grid-template-columns: 1fr;
       }
     }
+    .form-group[hidden] {
+  display: none;
+}
+
 
     @media (max-width: 860px) {
       .sidebar {
@@ -940,6 +944,7 @@
       }
       .mobile-menu-btn {
         display: inline-flex;
+       
       }
       .form-grid,
       .detail-grid,
@@ -1131,12 +1136,12 @@
                 </div>
 
                 <!-- Link Product Fields -->
-                <div class="form-group" id="destinationUrlGroup" style="display: none;">
+                <div class="form-group" id="destinationUrlGroup" style="display: hidden;">
                   <label class="form-label" for="destinationUrl">Destination URL (HTTPS/HTTP) *</label>
                   <input class="form-control" type="url" id="destinationUrl" maxlength="500" placeholder="https://example.com" />
                 </div>
 
-                <div class="form-group" id="linkBehaviourGroup" style="display: none;">
+                <div class="form-group" id="linkBehaviourGroup" style="display: hidden;">
                   <label class="form-label" for="linkBehaviour">Link Opening Behaviour *</label>
                   <select class="form-control" id="linkBehaviour">
                     <option value="external">Open Externally (New Tab)</option>
@@ -2026,12 +2031,13 @@
     // =========================================================================
 
     function syncProductTypeFields() {
-      const isLink = dom.productType.value === "link";
-      dom.priceFieldGroup.style.display = isLink ? "none" : "flex";
-      dom.keywordsFieldGroup.style.display = isLink ? "none" : "flex";
-      dom.destinationUrlGroup.style.display = isLink ? "flex" : "none";
-      dom.linkBehaviourGroup.style.display = isLink ? "flex" : "none";
-    }
+  const isLink = dom.productType.value === "link";
+  dom.priceFieldGroup.hidden = isLink;
+  dom.keywordsFieldGroup.hidden = isLink;
+  dom.destinationUrlGroup.hidden = !isLink;
+  dom.linkBehaviourGroup.hidden = !isLink;
+}
+
 
     function addVisualSlot(type = "image", url = "") {
       state.draftVisuals.push({
